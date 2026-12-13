@@ -40,39 +40,39 @@
 
 /* ─── Dark (rich, atmospheric) ─── */
 [data-theme="dark"] {
-  --background: #090a0c;
-  --background-elevated: #12141a;
-  --background-muted: #0e1014;
-  --foreground: #f3ecdf;
-  --foreground-strong: #fff8ee;
-  --muted: rgba(243, 236, 223, 0.64);
-  --border: rgba(243, 236, 223, 0.12);
+  --background: #0b0a09;
+  --background-elevated: #141210;
+  --background-muted: #100e0c;
+  --foreground: #efe8dc;
+  --foreground-strong: #f7f1e8;
+  --muted: rgba(239, 232, 220, 0.62);
+  --border: rgba(239, 232, 220, 0.14);
 
-  --gold: #e2a04a;
-  --gold-hot: #f0bc72;
-  --gold-soft: rgba(226, 160, 74, 0.14);
-  --gold-on: #1a1208;
+  --gold: #efe8dc;
+  --gold-hot: #ffffff;
+  --gold-soft: rgba(239, 232, 220, 0.08);
+  --gold-on: #0b0a09;
 
-  --sea: #8eb7ff;
-  --sea-deep: #b7d0ff;
-  --sea-soft: rgba(142, 183, 255, 0.12);
-  --foam: #d5e4ff;
+  --sea: #c9c0b2;
+  --sea-deep: #efe8dc;
+  --sea-soft: rgba(201, 192, 178, 0.12);
+  --foam: #efe8dc;
 
-  --accent: #e2a04a;
-  --accent-hot: #f0bc72;
-  --accent-soft: rgba(226, 160, 74, 0.14);
+  --accent: #e30613;
+  --accent-hot: #ff2a36;
+  --accent-soft: rgba(227, 6, 19, 0.14);
 
-  --surface: #090a0c;
-  --surface-elevated: #12141a;
+  --surface: #0b0a09;
+  --surface-elevated: #141210;
 
-  --hero-overlay-from: rgba(9, 10, 12, 0.82);
-  --hero-overlay-via: rgba(9, 10, 12, 0.35);
-  --hero-overlay-to: rgba(9, 10, 12, 0.12);
+  --hero-overlay-from: rgba(11, 10, 9, 0.82);
+  --hero-overlay-via: rgba(11, 10, 9, 0.4);
+  --hero-overlay-to: rgba(11, 10, 9, 0.12);
 
-  --header-bg: rgba(9, 10, 12, 0.82);
-  --scrollbar-track: #090a0c;
-  --selection-bg: rgba(226, 160, 74, 0.35);
-  --selection-fg: #fff8ee;
+  --header-bg: rgba(11, 10, 9, 0.88);
+  --scrollbar-track: #0b0a09;
+  --selection-bg: rgba(239, 232, 220, 0.28);
+  --selection-fg: #0b0a09;
 }
 
 @theme inline {
@@ -115,9 +115,13 @@ body {
 
 .font-display {
   font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
 }
 
 /* Lively primary CTA */

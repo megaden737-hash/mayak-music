@@ -39,9 +39,9 @@ export function SectionHeader({
     >
       <div className="max-w-2xl">
         {eyebrow && (
-          <div className="mb-3 text-sm text-gold">{eyebrow}</div>
+          <div className="mb-3 font-mono text-[11px] tracking-[0.14em] text-foreground/45 uppercase">{eyebrow}</div>
         )}
-        <h2 className="font-display text-4xl leading-[0.92] text-foreground md:text-6xl">
+        <h2 className="font-display text-4xl font-light text-foreground md:text-6xl">
           {title}
         </h2>
         {description && (
