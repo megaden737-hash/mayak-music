@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { Play, ShoppingBag, Tag } from "lucide-react";
+import { Pause, Play, ShoppingBag, Tag, X } from "lucide-react";
 import { BEATS, SITE, TRACKS } from "@/lib/data";
 import { submitLead } from "@/lib/leads";
 import { formatPrice } from "@/lib/utils";
@@ -18,9 +18,59 @@ const GENRES = [
   { id: "rnb", label: "R&B" },
 ] as const;
 
+let previewCtx: AudioContext | null = null;
+
+function stopPreview() {
+  previewCtx?.close().catch(() => {});
+  previewCtx = null;
+}
+
+/** Short rhythmic sketch so «play» does something before real stems exist. */
+function playSketch(bpm: number) {
+  stopPreview();
+  const audio = new AudioContext();
+  previewCtx = audio;
+  const step = 60 / bpm;
+  const count = 8;
+  for (let i = 0; i < count; i++) {
+    const t = audio.currentTime + 0.05 + i * step;
+    const kick = audio.createOscillator();
+    const kickGain = audio.createGain();
+    kick.type = "sine";
+    kick.frequency.setValueAtTime(i % 2 === 0 ? 140 : 90, t);
+    kick.frequency.exponentialRampToValueAtTime(48, t + 0.12);
+    kickGain.gain.setValueAtTime(i % 2 === 0 ? 0.7 : 0.25, t);
+    kickGain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+    kick.connect(kickGain).connect(audio.destination);
+    kick.start(t);
+    kick.stop(t + 0.2);
+
+    const hat = audio.createOscillator();
+    const hatGain = audio.createGain();
+    hat.type = "square";
+    hat.frequency.value = 1800;
+    hatGain.gain.setValueAtTime(0.04, t);
+    hatGain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+    hat.connect(hatGain).connect(audio.destination);
+    hat.start(t);
+    hat.stop(t + 0.06);
+  }
+  window.setTimeout(() => {
+    if (previewCtx === audio) stopPreview();
+  }, (count * step + 0.3) * 1000);
+}
+
 export function Marketplace() {
   const [genre, setGenre] = useState<string>("all");
   const [toast, setToast] = useState<string | null>(null);
+  const [playingId, setPlayingId] = useState<number | null>(null);
+  const [order, setOrder] = useState<{
+    label: string;
+    price?: number;
+    name: string;
+    phone: string;
+  } | null>(null);
+  const [sending, setSending] = useState(false);
 
   const beats = useMemo(
     () =>
@@ -28,20 +78,42 @@ export function Marketplace() {
     [genre],
   );
 
-  async function buy(label: string, price?: number) {
-    setToast("Отправляем заявку…");
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(() => setToast(null), 4200);
+    return () => window.clearTimeout(id);
+  }, [toast]);
+
+  function togglePreview(id: number, bpm: number, title: string) {
+    if (playingId === id) {
+      stopPreview();
+      setPlayingId(null);
+      return;
+    }
+    playSketch(bpm);
+    setPlayingId(id);
+    setToast(`Ритм-превью «${title}» · ${bpm} BPM. Полный бит пришлём после заявки.`);
+    window.setTimeout(() => setPlayingId((cur) => (cur === id ? null : cur)), (8 * (60 / bpm) + 0.4) * 1000);
+  }
+
+  async function sendOrder(e: React.FormEvent) {
+    e.preventDefault();
+    if (!order) return;
+    setSending(true);
     const result = await submitLead({
       type: "marketplace",
-      name: "Покупатель с сайта",
-      message: label,
-      meta: { item: label, price: price ?? "" },
+      name: order.name,
+      phone: order.phone,
+      message: order.label,
+      meta: { item: order.label, price: order.price ?? "" },
     });
+    setSending(false);
     if (result.ok) {
-      setToast(`${label} — заявка принята. Напишем в Telegram.`);
+      setToast(`${order.label} — заявка принята. Ответим в Telegram.`);
+      setOrder(null);
     } else {
-      setToast(`Не отправилось. Напиши ${SITE.telegramHandle}`);
+      setToast(result.error || `Не отправилось. Напиши ${SITE.telegramHandle}`);
     }
-    setTimeout(() => setToast(null), 4000);
   }
 
   return (
@@ -99,17 +171,16 @@ export function Marketplace() {
                 />
                 <button
                   type="button"
-                  className="absolute inset-0 flex items-center justify-center bg-black/30 opacity-0 transition group-hover:opacity-100"
-                  aria-label="Превью"
-                  onClick={() =>
-                    setToast(
-                      "Аудио-превью скоро. Напиши в Telegram — пришлём 30-сек demo.",
-                    )
-                  }
-                  title="Превью скоро"
+                  className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100"
+                  aria-label={playingId === b.id ? "Стоп" : "Превью ритма"}
+                  onClick={() => togglePreview(b.id, b.bpm, b.title)}
                 >
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold !text-white shadow-lg">
-                    <Play size={22} className="ml-0.5 fill-current" />
+                    {playingId === b.id ? (
+                      <Pause size={22} className="fill-current" />
+                    ) : (
+                      <Play size={22} className="ml-0.5 fill-current" />
+                    )}
                   </span>
                 </button>
                 {b.exclusive && (
@@ -133,7 +204,14 @@ export function Marketplace() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => buy(`Бит «${b.title}»`, b.price)}
+                    onClick={() =>
+                      setOrder({
+                        label: `Бит «${b.title}»`,
+                        price: b.price,
+                        name: "",
+                        phone: "",
+                      })
+                    }
                     className="inline-flex items-center gap-1.5 rounded-xl bg-gold px-3 py-2 text-xs font-semibold !text-white transition hover:bg-gold-hot !text-white"
                   >
                     <ShoppingBag size={14} />
@@ -181,7 +259,14 @@ export function Marketplace() {
                   <span className="font-semibold">{formatPrice(t.price)}</span>
                   <button
                     type="button"
-                    onClick={() => buy(`Трек «${t.title}»`, t.price)}
+                    onClick={() =>
+                      setOrder({
+                        label: `Трек «${t.title}»`,
+                        price: t.price,
+                        name: "",
+                        phone: "",
+                      })
+                    }
                     className="inline-flex items-center gap-1 rounded-xl border border-foreground/15 px-3 py-1.5 text-xs font-medium transition hover:border-gold/50 hover:text-gold"
                   >
                     <Tag size={12} />
@@ -193,6 +278,58 @@ export function Marketplace() {
           ))}
         </div>
       </div>
+
+      {order && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center">
+          <form
+            onSubmit={sendOrder}
+            className="w-full max-w-md rounded-3xl border border-foreground/10 bg-background p-5 shadow-2xl"
+          >
+            <div className="mb-4 flex items-start justify-between gap-3">
+              <div>
+                <div className="text-xs font-medium tracking-[0.16em] text-gold uppercase">
+                  Заявка
+                </div>
+                <h3 className="mt-1 font-display text-2xl font-semibold">
+                  {order.label}
+                </h3>
+                {order.price ? (
+                  <p className="mt-1 text-sm text-foreground/55">
+                    {formatPrice(order.price)} · ответим в Telegram
+                  </p>
+                ) : null}
+              </div>
+              <button
+                type="button"
+                aria-label="Закрыть"
+                onClick={() => setOrder(null)}
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-foreground/10"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div className="grid gap-3">
+              <input
+                required
+                placeholder="Имя"
+                value={order.name}
+                onChange={(e) => setOrder({ ...order, name: e.target.value })}
+                className="rounded-2xl border border-foreground/10 bg-navy px-4 py-3.5 text-sm outline-none focus:border-gold/50"
+              />
+              <input
+                required
+                placeholder="Телефон или Telegram"
+                value={order.phone}
+                onChange={(e) => setOrder({ ...order, phone: e.target.value })}
+                className="rounded-2xl border border-foreground/10 bg-navy px-4 py-3.5 text-sm outline-none focus:border-gold/50"
+              />
+              <Button type="submit" size="lg" disabled={sending}>
+                {sending ? "Отправляем…" : "Отправить заявку"}
+              </Button>
+            </div>
+          </form>
+        </div>
+      )}
 
       {toast && (
         <div className="fixed right-4 bottom-4 z-50 max-w-sm rounded-2xl border border-gold/30 bg-navy-elevated px-4 py-3 text-sm shadow-2xl">

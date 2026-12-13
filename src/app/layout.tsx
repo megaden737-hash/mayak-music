@@ -3,6 +3,7 @@ import { Inter, Onest } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TelegramFloat } from "@/components/layout/TelegramFloat";
+import { MobileDock } from "@/components/layout/MobileDock";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import "./globals.css";
 
@@ -104,9 +105,10 @@ export default function RootLayout({
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <YandexMetrika />
         <Header />
-        <main>{children}</main>
+        <main className="pb-20 md:pb-0">{children}</main>
         <Footer />
         <TelegramFloat />
+        <MobileDock />
       </body>
     </html>
   );

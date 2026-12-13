@@ -18,17 +18,17 @@ export function Directions() {
           <Link
             key={d.slug}
             href={d.href}
-            className="group relative overflow-hidden rounded-3xl border border-foreground/10 bg-navy-elevated"
+            className="card-lift group relative overflow-hidden rounded-3xl border border-foreground/10 bg-navy-elevated"
           >
             <div className="absolute inset-0">
               <Image
                 src={d.image}
                 alt={d.title}
                 fill
-                className="object-cover opacity-40 transition duration-700 group-hover:scale-105 group-hover:opacity-50"
+                className="object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-90"
                 sizes="(max-width:768px) 100vw, 50vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/30" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/5" />
             </div>
 
             <div className="relative flex min-h-[280px] flex-col justify-end p-6 md:min-h-[320px] md:p-8">

@@ -45,7 +45,34 @@ function fmtDay(d: Date) {
 }
 
 function dateKey(d: Date) {
-  return d.toISOString().slice(0, 10);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function busyFor(studioId: string, day: Date) {
+  const base = BUSY[studioId] ?? [];
+  const seed = day.getDate() + studioId.length;
+  const extra = HOURS.filter((_, i) => (i * 3 + seed) % 7 === 0);
+  return new Set([...base, ...extra]);
+}
+
+function isPastHour(day: Date, hour: string) {
+  const now = new Date();
+  if (dateKey(day) !== dateKey(now)) return false;
+  const h = Number(hour.slice(0, 2));
+  return h <= now.getHours();
+}
+
+function spanFits(start: string, duration: number, busy: Set<string>) {
+  const startIdx = HOURS.indexOf(start);
+  if (startIdx < 0) return false;
+  if (startIdx + duration > HOURS.length) return false;
+  for (let i = 0; i < duration; i++) {
+    if (busy.has(HOURS[startIdx + i])) return false;
+  }
+  return true;
 }
 
 export function BookingCalendar({
@@ -69,14 +96,17 @@ export function BookingCalendar({
     [],
   );
   const selectedDay = days[dayOffset];
-  const busy = BUSY[studioId] ?? [];
+  const busy = busyFor(studioId, selectedDay);
   const pricePerHour =
     mode === "rehearsal" ? studio.prices.rehearsal : studio.prices.recording;
   const total = pricePerHour * duration;
+  const slotOk = selectedHour
+    ? spanFits(selectedHour, duration, busy) && !isPastHour(selectedDay, selectedHour)
+    : false;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!selectedHour) return;
+    if (!selectedHour || !slotOk) return;
     setSubmitting(true);
     setError(null);
     const result = await submitLead({
@@ -216,22 +246,22 @@ export function BookingCalendar({
         </div>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
           {HOURS.map((h) => {
-            const isBusy = busy.includes(h);
+            const fits = spanFits(h, duration, busy) && !isPastHour(selectedDay, h);
             const selected = selectedHour === h;
             return (
               <button
                 key={h}
                 type="button"
-                disabled={isBusy}
+                disabled={!fits}
                 onClick={() => setSelectedHour(h)}
                 className={cn(
                   "rounded-xl border py-2.5 text-sm font-medium transition",
-                  isBusy &&
+                  !fits &&
                     "cursor-not-allowed border-foreground/5 bg-navy-elevated text-foreground/20 line-through",
-                  !isBusy &&
+                  fits &&
                     !selected &&
                     "border-foreground/10 text-foreground/80 hover:border-gold/40",
-                  selected && "border-gold bg-gold !text-white",
+                  selected && fits && "border-gold bg-gold !text-white",
                 )}
               >
                 {h}
@@ -306,11 +336,13 @@ export function BookingCalendar({
           type="submit"
           size="lg"
           className="sm:col-span-2"
-          disabled={!selectedHour || submitting}
+          disabled={!slotOk || submitting}
         >
           {submitting
             ? "Отправляем…"
-            : selectedHour
+            : selectedHour && !slotOk
+              ? "Это время не влезает"
+              : selectedHour
               ? `Забронировать · ${formatPrice(total)}`
               : "Выбери время"}
         </Button>

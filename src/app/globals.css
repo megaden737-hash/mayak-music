@@ -28,9 +28,9 @@
   --surface: #ffffff;
   --surface-elevated: #ffffff;
 
-  --hero-overlay-from: rgba(248, 250, 252, 0.94);
-  --hero-overlay-via: rgba(248, 250, 252, 0.9);
-  --hero-overlay-to: #f8fafc;
+  --hero-overlay-from: rgba(248, 250, 252, 0.9);
+  --hero-overlay-via: rgba(248, 250, 252, 0.42);
+  --hero-overlay-to: rgba(248, 250, 252, 0.02);
 
   --header-bg: rgba(255, 255, 255, 0.92);
   --scrollbar-track: #f1f5f9;
@@ -65,9 +65,9 @@
   --surface: #0b1220;
   --surface-elevated: #111827;
 
-  --hero-overlay-from: rgba(11, 18, 32, 0.94);
-  --hero-overlay-via: rgba(11, 18, 32, 0.9);
-  --hero-overlay-to: #0b1220;
+  --hero-overlay-from: rgba(11, 18, 32, 0.9);
+  --hero-overlay-via: rgba(11, 18, 32, 0.4);
+  --hero-overlay-to: rgba(11, 18, 32, 0.05);
 
   --header-bg: rgba(11, 18, 32, 0.92);
   --scrollbar-track: #0b1220;
@@ -172,11 +172,21 @@ body {
 
 .hero-overlay {
   background: linear-gradient(
-    to bottom,
-    var(--hero-overlay-from),
-    var(--hero-overlay-via),
-    var(--hero-overlay-to)
+    105deg,
+    var(--hero-overlay-from) 0%,
+    var(--hero-overlay-via) 48%,
+    var(--hero-overlay-to) 100%
   );
+}
+
+button:not(:disabled),
+[role="button"]:not(:disabled),
+a[href] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 ::selection {
