@@ -16,7 +16,7 @@ export function Faq() {
         title="Частые вопросы"
         description="Коротко о брони, ценах, сроках и формате работы."
       />
-      <div className="mx-auto max-w-3xl divide-y divide-white/10 rounded-3xl border border-foreground/10 bg-navy-elevated">
+      <div className="divide-y divide-foreground/10 border-y border-foreground/10">
         {FAQ.map((item, i) => {
           const isOpen = open === i;
           return (

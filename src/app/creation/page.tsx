@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Gift } from "lucide-react";
+import { Masthead } from "@/components/ui/Masthead";
 import { CREATION_SERVICES } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -16,39 +16,24 @@ export const metadata: Metadata = {
 export default function CreationPage() {
   return (
     <>
-      <section className="relative overflow-hidden pt-28 pb-16 md:pt-32">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/studios/creation-hero.jpg"
-            alt="Мастерская Mayak"
-            fill
-            priority
-            className="hero-drift object-cover"
-            sizes="100vw"
-          />
-          <div className="hero-overlay absolute inset-0" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-6">
-          <div className="text-xs font-medium tracking-[0.18em] text-gold uppercase">
-            Мастерская
-          </div>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[#f6f1e8] md:text-6xl">
-            Создай релиз — или купи готовое
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-[#f6f1e8]/75">
-            Услуги под ключ и маркетплейс битов/песен. Один вход — от идеи до
-            файла.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+      <Masthead
+        index="02 — Мастерская"
+        kicker="Биты, песни, обложки, рилсы"
+        title="Купи или закажи"
+        text="Аудиофайлов на сайте нет — отрывок пришлём в Telegram. Цена и состав пакета видны до заявки."
+        image="/images/studios/creation-hero.jpg"
+        imageAlt="Мастерская Mayak"
+        actions={
+          <>
             <Button href="#marketplace" size="lg">
-              Маркетплейс
+              Каталог
             </Button>
             <Button href="#services" variant="outline" size="lg">
               Услуги под ключ
             </Button>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* Lead magnets */}
       <Section className="pt-0">

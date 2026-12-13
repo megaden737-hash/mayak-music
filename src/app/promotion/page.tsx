@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Masthead } from "@/components/ui/Masthead";
 import { ExternalLink } from "lucide-react";
 import { LABEL_STATS, PROMO_PACKAGES, SITE } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
@@ -18,41 +18,24 @@ export const metadata: Metadata = {
 export default function PromotionPage() {
   return (
     <>
-      <section className="relative overflow-hidden pt-28 pb-16 md:pt-32">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/news/news-celebration.jpg"
-            alt="Лейбл Mayak"
-            fill
-            priority
-            className="hero-drift object-cover"
-            sizes="100vw"
-          />
-          <div className="hero-overlay absolute inset-0" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-6">
-          <div className="text-xs font-medium tracking-[0.18em] text-gold uppercase">
-            Лейбл
-          </div>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[#f6f1e8] md:text-6xl">
-            Выпусти трек сам —
-            <br />
-            через сайт
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-[#f6f1e8]/75">
-            Заполни данные, приложи файл и обложку. Дистрибуция, плейлисты и
-            SMM — с прозрачными пакетами.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="#upload" size="lg">
-              Отправить релиз
-            </Button>
-            <Button href="#packages" variant="outline" size="lg">
+      <Masthead
+        index="04 — Лейбл"
+        kicker="200+ релизов на Яндекс Музыке"
+        title="Выпустить трек"
+        text="Сначала пакет и цена, потом форма. Файл можно приложить или прислать ссылкой."
+        image="/images/studios/hero.jpg"
+        imageAlt="Mayak"
+        actions={
+          <>
+            <Button href="#packages" size="lg">
               Смотреть пакеты
             </Button>
-          </div>
-        </div>
-      </section>
+            <Button href="#upload" variant="outline" size="lg">
+              Отправить релиз
+            </Button>
+          </>
+        }
+      />
 
       {/* Label proof */}
       <Section id="label-proof" className="pt-0 pb-4">

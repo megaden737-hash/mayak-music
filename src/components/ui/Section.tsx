@@ -12,7 +12,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={cn("py-16 md:py-24", className)}>
-      <div className="mx-auto max-w-7xl px-5 md:px-6">{children}</div>
+      <div className="mx-auto max-w-[1440px] px-5 md:px-8">{children}</div>
     </section>
   );
 }
@@ -39,11 +39,9 @@ export function SectionHeader({
     >
       <div className="max-w-2xl">
         {eyebrow && (
-          <div className="mb-3 text-xs font-medium tracking-[0.2em] text-gold uppercase">
-            {eyebrow}
-          </div>
+          <div className="mb-3 text-sm text-gold">{eyebrow}</div>
         )}
-        <h2 className="font-display text-3xl leading-[1.05] tracking-tight text-foreground md:text-5xl">
+        <h2 className="font-display text-4xl leading-[0.92] text-foreground md:text-6xl">
           {title}
         </h2>
         {description && (

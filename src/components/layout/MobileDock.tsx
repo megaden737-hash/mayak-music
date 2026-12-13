@@ -29,8 +29,8 @@ export function MobileDock() {
               key={item.href}
               href={item.href}
               className={cn(
-                "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold",
-                active ? "bg-gold/10 text-gold" : "text-foreground/70",
+                "flex min-h-14 flex-col items-center justify-center gap-1 text-[11px]",
+                active ? "text-gold" : "text-foreground/55",
               )}
             >
               <Icon size={18} />

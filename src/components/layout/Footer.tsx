@@ -13,7 +13,7 @@ const socials = [
 export function Footer() {
   return (
     <footer className="border-t border-foreground/10 bg-navy">
-      <div className="mx-auto max-w-7xl px-5 py-14 md:px-6 md:py-16">
+      <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-8 md:py-20">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo size="md" />

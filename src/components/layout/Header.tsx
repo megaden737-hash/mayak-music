@@ -12,15 +12,7 @@ import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 export function Header() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -35,27 +27,16 @@ export function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 md:px-6">
-        <div
-          className={cn(
-            "mx-auto flex h-14 max-w-7xl items-center justify-between rounded-2xl border px-4 transition-all duration-300 md:h-16 md:px-5",
-            scrolled
-              ? "border-foreground/10 shadow-xl shadow-foreground/10 backdrop-blur-xl"
-              : "border-foreground/10 backdrop-blur-md",
-          )}
-          style={{ background: "var(--header-bg)" }}
-        >
-          <div className="flex items-center gap-2">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-foreground/10 bg-background/75 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:px-8">
+          <div className="flex items-baseline gap-4">
             <Logo size="sm" />
-            <div className="hidden text-[10px] tracking-wide text-foreground/40 uppercase sm:block">
-              {SITE.city} · {SITE.since}
+            <div className="hidden text-xs text-foreground/45 md:block">
+              {SITE.city} · с {SITE.since}
             </div>
           </div>
 
-          <nav
-            className="hidden items-center gap-1 lg:flex"
-            aria-label="Основное меню"
-          >
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Основное меню">
             {NAV.map((item) => {
               const active =
                 pathname === item.href || pathname.startsWith(item.href + "/");
@@ -64,10 +45,8 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "rounded-xl px-3.5 py-2 text-sm font-medium transition-colors",
-                    active
-                      ? "bg-foreground/5 text-gold"
-                      : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground",
+                    "text-sm transition-colors",
+                    active ? "text-gold" : "text-foreground/70 hover:text-foreground",
                   )}
                 >
                   {item.label}
@@ -106,10 +85,8 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "rounded-2xl border border-transparent px-4 py-4 text-2xl font-medium tracking-tight transition",
-                    active
-                      ? "border-foreground/10 bg-foreground/5 text-gold"
-                      : "text-foreground/85 hover:bg-foreground/5",
+                    "border-b border-transparent py-3 font-display text-4xl leading-none",
+                    active ? "text-gold" : "text-foreground hover:text-gold",
                   )}
                 >
                   {item.label}

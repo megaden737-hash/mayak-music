@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Onest } from "next/font/google";
+import { Manrope, Unbounded } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TelegramFloat } from "@/components/layout/TelegramFloat";
@@ -7,18 +7,17 @@ import { MobileDock } from "@/components/layout/MobileDock";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import "./globals.css";
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
   variable: "--font-sans",
   display: "swap",
 });
 
-/** Yandex Sans–like: large, simple, product grotesk + Cyrillic */
-const onest = Onest({
+const unbounded = Unbounded({
   subsets: ["latin", "cyrillic"],
   variable: "--font-display",
   display: "swap",
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700"],
 });
 
 const siteUrl =
@@ -95,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${inter.variable} ${onest.variable}`}
+      className={`${manrope.variable} ${unbounded.variable}`}
       suppressHydrationWarning
       data-theme="dark"
     >

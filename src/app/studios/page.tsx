@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { MapPin, Users, Ruler } from "lucide-react";
+import { Users, Ruler } from "lucide-react";
 import { SITE, STUDIOS, STUDIO_PACKS } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
+import { Masthead } from "@/components/ui/Masthead";
 import { BookingCalendar } from "@/components/studios/BookingCalendar";
 
 export const metadata: Metadata = {
@@ -17,44 +18,24 @@ export default function StudiosPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden pt-28 pb-16 md:pt-32 md:pb-20">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/studios/hero.jpg"
-            alt="Студии Mayak"
-            fill
-            priority
-            className="hero-drift object-cover"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#090a0c]/85 via-[#090a0c]/45 to-[#090a0c]/20" />
-        </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-6">
-          <div className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-gold uppercase">
-            <MapPin size={14} />
-            {SITE.address}
-          </div>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[#f6f1e8] md:text-6xl">
-            Три зала на Красном Октябре
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-[#f6f1e8]/75">
-            Запись и репетиции с понятной ценой. Кнопка ниже отправляет запрос слота. Оплата на сайте не списывается, время подтверждаем в Telegram.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+      <Masthead
+        index="01 — Студии"
+        kicker={SITE.address}
+        title="Три зала"
+        text="Запись и репетиции с понятной ценой. Кнопка отправляет запрос слота: оплата на сайте не списывается, время подтверждаем в Telegram."
+        image="/images/studios/large/large-1.jpg"
+        imageAlt="Большой зал Mayak"
+        actions={
+          <>
             <Button href="#booking" size="lg">
               Запросить слот
             </Button>
             <Button href="/apply" variant="outline" size="lg">
               Бесплатная экскурсия
             </Button>
-          </div>
-          <div className="mt-10 flex flex-wrap gap-6 text-sm text-foreground/50">
-            {SITE.metro.map((m) => (
-              <span key={m}>{m}</span>
-            ))}
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* Location */}
       <Section className="pt-0">

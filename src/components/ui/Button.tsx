@@ -7,19 +7,19 @@ type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "btn-glow bg-gold text-[var(--gold-on)] hover:bg-gold-hot",
+    "bg-gold text-[var(--gold-on)] hover:bg-gold-hot",
   secondary:
     "bg-foreground/5 text-foreground hover:bg-foreground/10 border border-foreground/12 hover:border-foreground/20",
   ghost:
     "bg-transparent text-foreground/80 hover:text-foreground hover:bg-foreground/5",
   outline:
-    "bg-transparent text-foreground border border-foreground/20 hover:border-gold hover:bg-gold-soft hover:text-gold",
+    "bg-transparent text-foreground border border-foreground/30 hover:border-gold hover:text-gold",
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-4 text-sm rounded-xl",
-  md: "h-11 px-6 text-sm rounded-2xl",
-  lg: "h-13 px-8 text-base rounded-2xl",
+  sm: "h-10 px-4 text-sm rounded-sm",
+  md: "h-12 px-5 text-sm rounded-sm",
+  lg: "h-14 px-7 text-base rounded-sm",
 };
 
 type CommonProps = {

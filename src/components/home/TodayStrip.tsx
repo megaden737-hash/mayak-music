@@ -22,12 +22,12 @@ function openHours() {
 export function TodayStrip() {
   const slots = openHours();
   return (
-    <section className="border-y border-foreground/10 bg-background">
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-6 md:flex-row md:items-center md:justify-between md:px-6">
+    <section className="border-b border-foreground/10 bg-background">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-5 md:flex-row md:items-center md:justify-between md:px-8">
         <div>
-          <div className="text-sm text-gold">Сегодня в студии</div>
-          <p className="mt-1 text-foreground/70">
-            Ближайшие свободные часы в Mayak Small. Это запрос слота, не оплата.
+          <div className="font-display text-2xl">Сегодня в студии</div>
+          <p className="mt-1 text-sm text-foreground/60">
+            Mayak Small · запрос слота, не оплата
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -38,7 +38,7 @@ export function TodayStrip() {
               <Link
                 key={h}
                 href={`/studios#booking`}
-                className="slot-chip inline-flex min-h-11 items-center rounded-full border border-gold/40 px-4 py-2 text-sm font-semibold text-foreground"
+                className="slot-chip inline-flex min-h-12 items-center border border-gold/50 px-4 font-display text-lg text-foreground"
               >
                 {h} · 1 200 ₽
               </Link>

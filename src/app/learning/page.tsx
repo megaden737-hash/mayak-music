@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Masthead } from "@/components/ui/Masthead";
 import {
   LEARNING_DIRS,
   LEARNING_EVENTS,
@@ -27,50 +27,24 @@ const formatBadge: Record<string, string> = {
 export default function LearningPage() {
   return (
     <>
-      <section className="relative overflow-hidden pt-28 pb-16 md:pt-32">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/studios/school-hero.jpg"
-            alt="Школа Mayak"
-            fill
-            priority
-            className="hero-drift object-cover"
-            sizes="100vw"
-          />
-          <div className="hero-overlay absolute inset-0" />
-        </div>
-        <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-start gap-8 px-5 md:flex-row md:items-center md:justify-between md:px-6">
-          <div className="max-w-2xl">
-            <div className="text-xs font-medium tracking-[0.18em] text-gold uppercase">
-              Школа
-            </div>
-            <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-[#f6f1e8] md:text-6xl">
-              Учись так, как тебе удобно
-            </h1>
-            <p className="mt-4 text-lg text-[#f6f1e8]/75">
-              Пробный урок · записанные курсы · живые программы с преподом ·
-              разовые уроки · вебинары и концерты.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="#trial" size="lg">
-                Пробный урок бесплатно
-              </Button>
-              <Button href="#formats" variant="outline" size="lg">
-                Все форматы
-              </Button>
-            </div>
-          </div>
-          <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-3xl border border-foreground/10 md:h-52 md:w-52">
-            <Image
-              src="/images/team/haaris.jpg"
-              alt="Харис, преподаватель и сонграйтер"
-              fill
-              className="object-cover"
-              sizes="208px"
-            />
-          </div>
-        </div>
-      </section>
+      <Masthead
+        index="03 — Школа"
+        kicker="Пробный урок · 45 минут"
+        title="Научиться"
+        text="С преподавателем, онлайн или в студии. Запись курса, живые занятия и разовые уроки — после пробного, если зайдёт."
+        image="/images/team/haaris.jpg"
+        imageAlt="Харис, преподаватель и сонграйтер"
+        actions={
+          <>
+            <Button href="#trial" size="lg">
+              Пробный урок бесплатно
+            </Button>
+            <Button href="#formats" variant="outline" size="lg">
+              Все форматы
+            </Button>
+          </>
+        }
+      />
 
       {/* Format map */}
       <Section id="formats" className="pt-0">
