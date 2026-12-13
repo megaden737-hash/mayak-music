@@ -78,18 +78,6 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <ThemeToggle className="hidden sm:flex" />
-            <Link
-              href="/account"
-              className="hidden text-sm text-foreground/45 transition hover:text-foreground md:inline"
-            >
-              Войти
-            </Link>
-            <Button href="/apply" size="sm" className="hidden sm:inline-flex">
-              Оставить заявку
-            </Button>
-            <Button href="/studios#booking" size="sm" className="sm:hidden">
-              Бронь
-            </Button>
             <button
               type="button"
               aria-label={open ? "Закрыть меню" : "Открыть меню"}
@@ -128,12 +116,6 @@ export function Header() {
                 </Link>
               );
             })}
-            <Link
-              href="/account"
-              className="rounded-2xl px-4 py-4 text-lg text-foreground/50"
-            >
-              Войти в кабинет
-            </Link>
           </nav>
           <div className="mt-auto space-y-3">
             <div className="flex items-center justify-between rounded-2xl border border-foreground/10 px-4 py-3">

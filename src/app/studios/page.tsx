@@ -24,26 +24,25 @@ export default function StudiosPage() {
             alt="Студии Mayak"
             fill
             priority
-            className="object-cover opacity-40"
+            className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#090a0c]/85 via-[#090a0c]/45 to-[#090a0c]/20" />
         </div>
         <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-6">
           <div className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.18em] text-gold uppercase">
             <MapPin size={14} />
             {SITE.address}
           </div>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-6xl">
-            Студии Mayak
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[#f6f1e8] md:text-6xl">
+            Три зала на Красном Октябре
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-foreground/60">
-            Три пространства для записи, репетиций и съёмок. Бронируй онлайн —
-            без звонков и «занято, перезвоните».
+          <p className="mt-4 max-w-xl text-lg text-[#f6f1e8]/75">
+            Запись и репетиции с понятной ценой. Кнопка ниже отправляет запрос слота. Оплата на сайте не списывается, время подтверждаем в Telegram.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="#booking" size="lg">
-              Забронировать
+              Запросить слот
             </Button>
             <Button href="/apply" variant="outline" size="lg">
               Бесплатная экскурсия
@@ -148,7 +147,7 @@ export default function StudiosPage() {
                       <p className="text-xs text-foreground/40">{studio.note}</p>
                     )}
                     <Button href="#booking" className="mt-2 w-full">
-                      Забронировать {studio.name}
+                      Запросить {studio.name}
                     </Button>
                   </div>
                 </div>
@@ -199,8 +198,8 @@ export default function StudiosPage() {
       <Section id="booking" className="pb-24">
         <SectionHeader
           eyebrow="Бронь"
-          title="Выбери дату и время"
-          description="Интерактивный календарь. После заявки подтвердим слот в мессенджере. Готово к интеграции Cal.com."
+          title="Запросить время"
+          description="Это заявка, не оплаченная бронь. Нельзя выбрать прошедший час и интервал, который не влезает в рабочий день. В заявке будут студия, дата, время, часы и сумма."
         />
         <BookingCalendar />
       </Section>

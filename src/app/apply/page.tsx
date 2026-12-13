@@ -29,7 +29,7 @@ export default async function ApplyPage({ searchParams }: Props) {
           <p className="mt-4 max-w-md text-lg text-foreground/55">
             {isCareer
               ? "Расскажи о себе в квизе или оставь контакты — свяжемся и пригласим на разговор."
-              : "Короткий квиз — и мы поймём, чем помочь. Бонус −20% на первую услугу + бесплатная экскурсия."}
+              : "Три шага: цель, формат и контакт. Ответим в Telegram в день заявки."}
           </p>
 
           <div className="mt-10 space-y-4">

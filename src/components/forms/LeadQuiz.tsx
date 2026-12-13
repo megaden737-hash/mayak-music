@@ -50,7 +50,6 @@ export function LeadQuiz({ compact = false }: { compact?: boolean }) {
       message: "Квиз / заявка с сайта",
       meta: {
         ...answers,
-        bonus: "-20%",
         source: typeof window !== "undefined" ? window.location.pathname : "",
       },
     });
@@ -77,8 +76,7 @@ export function LeadQuiz({ compact = false }: { compact?: boolean }) {
           Заявка принята
         </h3>
         <p className="mx-auto mt-2 max-w-sm text-foreground/60">
-          Спасибо, {form.name.split(" ")[0] || "друг"}! Мы свяжемся в ближайшие
-          часы. Бонус −20% закреплён за тобой.
+          Спасибо, {form.name.split(" ")[0] || "друг"}! Если заявка дошла, ответим в Telegram. Можно написать сразу.
         </p>
         <a
           href={SITE.telegram}
@@ -138,7 +136,7 @@ export function LeadQuiz({ compact = false }: { compact?: boolean }) {
             Куда прислать ответ?
           </h3>
           <p className="text-sm text-foreground/50">
-            Бонус −20% на первую услугу. {SITE.responseSla}.
+            {SITE.responseSla}. Без скрытых скидок.
           </p>
           <input
             required
@@ -170,7 +168,7 @@ export function LeadQuiz({ compact = false }: { compact?: boolean }) {
             </p>
           )}
           <Button type="submit" size="lg" className="w-full" disabled={submitting}>
-            {submitting ? "Отправляем…" : "Получить −20% и ответ"}
+            {submitting ? "Отправляем…" : "Отправить заявку"}
           </Button>
           <p className="text-center text-xs text-foreground/35">
             Нажимая кнопку, ты соглашаешься с{" "}

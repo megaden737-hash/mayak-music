@@ -55,14 +55,6 @@ export function Footer() {
                   Оставить заявку
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/account"
-                  className="text-sm text-foreground/70 transition hover:text-gold"
-                >
-                  Кабинет
-                </Link>
-              </li>
             </ul>
           </div>
 

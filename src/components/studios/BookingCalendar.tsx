@@ -137,11 +137,11 @@ export function BookingCalendar({
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gold !text-white">
           <Check size={24} />
         </div>
-        <h3 className="font-display text-2xl font-semibold">Бронь отправлена</h3>
+        <h3 className="font-display text-2xl font-semibold">Запрос отправлен</h3>
         <p className="mt-2 text-foreground/60">
           {studio.name} · {fmtDay(selectedDay)} · {selectedHour} · {duration} ч
           <br />
-          Сумма: {formatPrice(total)}. Подтвердим слот в Telegram за 15–30 мин.
+          Сумма к согласованию: {formatPrice(total)}. Это не оплаченная бронь. Напиши, если хочешь ответ быстрее.
         </p>
         <a
           href={SITE.telegram}
@@ -161,11 +161,11 @@ export function BookingCalendar({
         <div className="flex items-center gap-2 text-gold">
           <CalendarDays size={18} />
           <span className="text-xs font-medium tracking-[0.16em] uppercase">
-            Онлайн-бронирование
+            Онлайн-запрос слота
           </span>
         </div>
-        <span className="text-xs text-foreground/35">
-          Заявка → подтверждение в Telegram · Cal.com можно подключить позже
+        <span className="text-xs text-foreground/55">
+          Не бронь и не оплата. Подтвердим свободное время в Telegram.
         </span>
       </div>
 
@@ -343,7 +343,7 @@ export function BookingCalendar({
             : selectedHour && !slotOk
               ? "Это время не влезает"
               : selectedHour
-              ? `Забронировать · ${formatPrice(total)}`
+              ? `Запросить слот · ${formatPrice(total)}`
               : "Выбери время"}
         </Button>
       </form>

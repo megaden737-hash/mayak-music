@@ -9,9 +9,10 @@ export type Theme = "light" | "dark";
 const STORAGE_KEY = "mayak-theme";
 
 export function getStoredTheme(): Theme {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   const v = localStorage.getItem(STORAGE_KEY);
-  return v === "dark" ? "dark" : "light";
+  if (v === "light") return "light";
+  return "dark";
 }
 
 export function applyTheme(theme: Theme) {
@@ -20,7 +21,7 @@ export function applyTheme(theme: Theme) {
 }
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -46,10 +47,10 @@ export function ThemeToggle({ className }: { className?: string }) {
       )}
     >
       {/* Avoid hydration mismatch flash: show sun until mounted */}
-      {!mounted || theme === "light" ? (
-        <Moon size={17} strokeWidth={2} />
-      ) : (
+      {!mounted || theme === "dark" ? (
         <Sun size={17} strokeWidth={2} />
+      ) : (
+        <Moon size={17} strokeWidth={2} />
       )}
     </button>
   );

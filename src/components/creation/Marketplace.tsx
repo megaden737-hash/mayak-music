@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { Pause, Play, ShoppingBag, Tag, X } from "lucide-react";
+import { ShoppingBag, Tag, X } from "lucide-react";
 import { BEATS, SITE, TRACKS } from "@/lib/data";
 import { submitLead } from "@/lib/leads";
 import { formatPrice } from "@/lib/utils";
@@ -18,52 +18,10 @@ const GENRES = [
   { id: "rnb", label: "R&B" },
 ] as const;
 
-let previewCtx: AudioContext | null = null;
-
-function stopPreview() {
-  previewCtx?.close().catch(() => {});
-  previewCtx = null;
-}
-
-/** Short rhythmic sketch so «play» does something before real stems exist. */
-function playSketch(bpm: number) {
-  stopPreview();
-  const audio = new AudioContext();
-  previewCtx = audio;
-  const step = 60 / bpm;
-  const count = 8;
-  for (let i = 0; i < count; i++) {
-    const t = audio.currentTime + 0.05 + i * step;
-    const kick = audio.createOscillator();
-    const kickGain = audio.createGain();
-    kick.type = "sine";
-    kick.frequency.setValueAtTime(i % 2 === 0 ? 140 : 90, t);
-    kick.frequency.exponentialRampToValueAtTime(48, t + 0.12);
-    kickGain.gain.setValueAtTime(i % 2 === 0 ? 0.7 : 0.25, t);
-    kickGain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-    kick.connect(kickGain).connect(audio.destination);
-    kick.start(t);
-    kick.stop(t + 0.2);
-
-    const hat = audio.createOscillator();
-    const hatGain = audio.createGain();
-    hat.type = "square";
-    hat.frequency.value = 1800;
-    hatGain.gain.setValueAtTime(0.04, t);
-    hatGain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
-    hat.connect(hatGain).connect(audio.destination);
-    hat.start(t);
-    hat.stop(t + 0.06);
-  }
-  window.setTimeout(() => {
-    if (previewCtx === audio) stopPreview();
-  }, (count * step + 0.3) * 1000);
-}
-
 export function Marketplace() {
   const [genre, setGenre] = useState<string>("all");
   const [toast, setToast] = useState<string | null>(null);
-  const [playingId, setPlayingId] = useState<number | null>(null);
+  const [sent, setSent] = useState<string | null>(null);
   const [order, setOrder] = useState<{
     label: string;
     price?: number;
@@ -84,18 +42,6 @@ export function Marketplace() {
     return () => window.clearTimeout(id);
   }, [toast]);
 
-  function togglePreview(id: number, bpm: number, title: string) {
-    if (playingId === id) {
-      stopPreview();
-      setPlayingId(null);
-      return;
-    }
-    playSketch(bpm);
-    setPlayingId(id);
-    setToast(`Ритм-превью «${title}» · ${bpm} BPM. Полный бит пришлём после заявки.`);
-    window.setTimeout(() => setPlayingId((cur) => (cur === id ? null : cur)), (8 * (60 / bpm) + 0.4) * 1000);
-  }
-
   async function sendOrder(e: React.FormEvent) {
     e.preventDefault();
     if (!order) return;
@@ -109,7 +55,7 @@ export function Marketplace() {
     });
     setSending(false);
     if (result.ok) {
-      setToast(`${order.label} — заявка принята. Ответим в Telegram.`);
+      setSent(order.label);
       setOrder(null);
     } else {
       setToast(result.error || `Не отправилось. Напиши ${SITE.telegramHandle}`);
@@ -129,7 +75,7 @@ export function Marketplace() {
               Готовые биты
             </h2>
             <p className="mt-2 text-sm text-foreground/50">
-              Превью · цена · лицензия. Мгновенный заказ.
+              Аудиофайлов на сайте нет, поэтому кнопки Play нет. Отрывок пришлём в Telegram. Цена и тональность на карточке.
             </p>
           </div>
           <Button href="/apply" variant="outline" size="sm">
@@ -161,30 +107,18 @@ export function Marketplace() {
               key={b.id}
               className="group overflow-hidden rounded-3xl border border-foreground/10 bg-navy-elevated transition hover:border-foreground/20"
             >
-              <div className="relative aspect-square">
-                <Image
-                  src={b.image}
-                  alt={b.title}
-                  fill
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                  sizes="(max-width:768px) 50vw, 25vw"
-                />
-                <button
-                  type="button"
-                  className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100"
-                  aria-label={playingId === b.id ? "Стоп" : "Превью ритма"}
-                  onClick={() => togglePreview(b.id, b.bpm, b.title)}
-                >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold !text-white shadow-lg">
-                    {playingId === b.id ? (
-                      <Pause size={22} className="fill-current" />
-                    ) : (
-                      <Play size={22} className="ml-0.5 fill-current" />
-                    )}
-                  </span>
-                </button>
+              <div
+                className="relative flex aspect-square flex-col justify-between p-4"
+                style={{
+                  background: `linear-gradient(160deg, #1a140e 0%, #3a2412 ${20 + (b.id % 5) * 12}%, #090a0c 100%)`,
+                }}
+              >
+                <div className="text-xs text-[#e2a04a]">{b.genre} · {b.key}</div>
+                <div className="font-display text-3xl leading-none font-semibold text-[#f6f1e8]">
+                  {b.title}
+                </div>
                 {b.exclusive && (
-                  <span className="absolute top-3 left-3 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-gold uppercase backdrop-blur">
+                  <span className="absolute top-3 right-3 text-[10px] font-semibold text-[#e2a04a]">
                     Exclusive
                   </span>
                 )}
@@ -198,6 +132,14 @@ export function Marketplace() {
                   <span>·</span>
                   <span>{b.key}</span>
                 </div>
+                <a
+                  href={`${SITE.telegram}?text=${encodeURIComponent(`Пришлите отрывок бита «${b.title}», ${b.bpm} BPM`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-xs text-sea"
+                >
+                  Прислать отрывок в Telegram
+                </a>
                 <div className="mt-4 flex items-center justify-between gap-2">
                   <div className="font-display text-lg font-semibold">
                     {formatPrice(b.price)}
@@ -212,7 +154,7 @@ export function Marketplace() {
                         phone: "",
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gold px-3 py-2 text-xs font-semibold !text-white transition hover:bg-gold-hot !text-white"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-gold px-3 py-2 text-xs font-semibold text-[var(--gold-on)]"
                   >
                     <ShoppingBag size={14} />
                     Заказать
@@ -278,6 +220,16 @@ export function Marketplace() {
           ))}
         </div>
       </div>
+
+      {sent && (
+        <div className="mb-6 border border-gold/40 bg-gold/10 px-4 py-3 text-sm">
+          Заявка «{sent}» ушла. Если ответа нет, напиши{" "}
+          <a href={SITE.telegram} className="text-sea" target="_blank" rel="noopener noreferrer">
+            {SITE.telegramHandle}
+          </a>
+          .
+        </div>
+      )}
 
       {order && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center">

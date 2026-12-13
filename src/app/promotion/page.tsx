@@ -80,26 +80,7 @@ export default function PromotionPage() {
         </div>
       </Section>
 
-      {/* Self-serve upload */}
-      <Section id="upload" className="pt-0">
-        <div className="mb-8 max-w-2xl">
-          <div className="text-xs font-medium tracking-[0.18em] text-gold uppercase">
-            Отгрузка
-          </div>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight md:text-4xl">
-            Форма релиза
-          </h2>
-          <p className="mt-3 text-foreground/55">
-            Self-serve заявка. После проверки выложим на 150+ площадок. Файлы
-            после отправки формы — в {SITE.telegramHandle}.
-          </p>
-        </div>
-        <div className="mx-auto max-w-3xl">
-          <DistributionForm />
-        </div>
-      </Section>
-
-      <Section id="packages">
+      <Section id="packages" className="pt-0">
         <SectionHeader
           eyebrow="Пакеты"
           title="Прозрачные тарифы"
@@ -147,7 +128,25 @@ export default function PromotionPage() {
         </div>
       </Section>
 
-      <Section className="bg-[#eef4fb]">
+      <Section>
+      <Section id="upload" className="pt-0">
+        <div className="mb-8 max-w-2xl">
+          <div className="text-xs font-medium tracking-[0.18em] text-gold uppercase">
+            Отгрузка
+          </div>
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight md:text-4xl">
+            Форма релиза
+          </h2>
+          <p className="mt-3 text-foreground/55">
+            Self-serve заявка. После проверки выложим на 150+ площадок. Файлы
+            после отправки формы — в {SITE.telegramHandle}.
+          </p>
+        </div>
+        <div className="mx-auto max-w-3xl">
+          <DistributionForm />
+        </div>
+      </Section>
+
         <SectionHeader eyebrow="Этапы" title="Как мы ведём релиз" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[

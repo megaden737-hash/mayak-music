@@ -27,11 +27,11 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Mayak Music — студия на Красном Октябре и агентство",
+    default: "Mayak Music — студия на Красном Октябре",
     template: "%s · Mayak Music",
   },
   description:
-    "Студии на Красном Октябре. Бронь онлайн · запись Small 1 200 ₽/час. Мастерская, школа, лейбл, дистрибуция через сайт. Москва.",
+    "Профессиональная студия и команда артиста на Красном Октябре, Москва, с 2019. Запись от 900 ₽/час, биты, школа, релиз от 3 900 ₽.",
   keywords: [
     "студия звукозаписи Москва",
     "Красный Октябрь студия",
@@ -79,10 +79,10 @@ const themeInitScript = `
 (function(){
   try {
     var t = localStorage.getItem('mayak-theme');
-    if (t !== 'dark' && t !== 'light') t = 'light';
+    if (t !== 'dark' && t !== 'light') t = 'dark';
     document.documentElement.setAttribute('data-theme', t);
   } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-theme', 'dark');
   }
 })();
 `;
@@ -97,7 +97,7 @@ export default function RootLayout({
       lang="ru"
       className={`${inter.variable} ${onest.variable}`}
       suppressHydrationWarning
-      data-theme="light"
+      data-theme="dark"
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -34,7 +34,7 @@ export default function LearningPage() {
             alt="Школа Mayak"
             fill
             priority
-            className="object-cover opacity-35"
+            className="object-cover"
             sizes="100vw"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/75 to-background" />
@@ -62,8 +62,8 @@ export default function LearningPage() {
           </div>
           <div className="relative h-40 w-40 shrink-0 overflow-hidden rounded-3xl border border-foreground/10 md:h-52 md:w-52">
             <Image
-              src="/images/mascot.jpg"
-              alt="Маскот Mayak Школа"
+              src="/images/team/haaris.jpg"
+              alt="Харис, преподаватель и сонграйтер"
               fill
               className="object-cover"
               sizes="208px"
@@ -121,8 +121,7 @@ export default function LearningPage() {
                 <span className="text-gold">✓</span> Ответ в день заявки
               </li>
               <li className="flex gap-2">
-                <span className="text-gold">✓</span> −20% если зайдёшь на
-                программу
+                <span className="text-gold">✓</span> Без обязательства купить курс
               </li>
             </ul>
           </div>
