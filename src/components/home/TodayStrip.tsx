@@ -38,7 +38,7 @@ export function TodayStrip() {
               <Link
                 key={h}
                 href={`/studios#booking`}
-                className="min-h-11 rounded-full border border-gold/40 px-4 py-2 text-sm font-semibold text-foreground"
+                className="slot-chip inline-flex min-h-11 items-center rounded-full border border-gold/40 px-4 py-2 text-sm font-semibold text-foreground"
               >
                 {h} · 1 200 ₽
               </Link>

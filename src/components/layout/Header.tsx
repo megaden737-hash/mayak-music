@@ -93,7 +93,7 @@ export function Header() {
 
       <div
         className={cn(
-          "fixed inset-0 z-40 bg-background/98 backdrop-blur-xl transition-opacity duration-300 lg:hidden",
+          "fixed inset-0 z-40 bg-background/96 backdrop-blur-xl transition duration-300 lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       >

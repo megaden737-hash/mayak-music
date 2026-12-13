@@ -23,19 +23,19 @@ export default function CreationPage() {
             alt="Мастерская Mayak"
             fill
             priority
-            className="object-cover opacity-35"
+            className="hero-drift object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/75 to-background" />
+          <div className="hero-overlay absolute inset-0" />
         </div>
         <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-6">
           <div className="text-xs font-medium tracking-[0.18em] text-gold uppercase">
             Мастерская
           </div>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-6xl">
+          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[#f6f1e8] md:text-6xl">
             Создай релиз — или купи готовое
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-foreground/60">
+          <p className="mt-4 max-w-xl text-lg text-[#f6f1e8]/75">
             Услуги под ключ и маркетплейс битов/песен. Один вход — от идеи до
             файла.
           </p>

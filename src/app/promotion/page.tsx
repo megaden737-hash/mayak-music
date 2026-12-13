@@ -25,21 +25,21 @@ export default function PromotionPage() {
             alt="Лейбл Mayak"
             fill
             priority
-            className="object-cover opacity-30"
+            className="hero-drift object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[var(--hero-overlay-from)] to-[var(--hero-overlay-to)]" />
+          <div className="hero-overlay absolute inset-0" />
         </div>
         <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-6">
           <div className="text-xs font-medium tracking-[0.18em] text-gold uppercase">
             Лейбл
           </div>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight md:text-6xl">
+          <h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-[#f6f1e8] md:text-6xl">
             Выпусти трек сам —
             <br />
             через сайт
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-foreground/60">
+          <p className="mt-4 max-w-xl text-lg text-[#f6f1e8]/75">
             Заполни данные, приложи файл и обложку. Дистрибуция, плейлисты и
             SMM — с прозрачными пакетами.
           </p>

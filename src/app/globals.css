@@ -186,11 +186,113 @@ button:disabled {
   background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(37, 99, 235, 0.25);
+  background: rgba(226, 160, 74, 0.35);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(37, 99, 235, 0.45);
+  background: rgba(226, 160, 74, 0.55);
+}
+
+.hero-drift {
+  animation: hero-drift 22s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.lamp-pulse {
+  animation: lamp-pulse 5.5s ease-in-out infinite;
+}
+
+.page-enter {
+  animation: page-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rise {
+  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.door::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 2px;
+  background: #e2a04a;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.door:hover::after {
+  transform: scaleX(1);
+}
+
+.door-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: gap 0.3s ease;
+}
+
+.door:hover .door-cta {
+  gap: 0.7rem;
+}
+
+.slot-chip {
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.slot-chip:hover {
+  transform: translateY(-2px);
+  border-color: transparent;
+  background: var(--gold);
+  color: var(--gold-on);
+}
+
+.float-soft {
+  animation: float-soft 4.5s ease-in-out infinite;
+}
+
+@keyframes hero-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+@keyframes lamp-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-drift,
+  .lamp-pulse,
+  .page-enter,
+  .rise,
+  .float-soft {
+    animation: none;
+  }
+
+  .door::after,
+  .slot-chip,
+  .card-lift {
+    transition: none;
+  }
 }
 
 .h-13 {

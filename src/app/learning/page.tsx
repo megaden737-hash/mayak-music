@@ -34,20 +34,20 @@ export default function LearningPage() {
             alt="Школа Mayak"
             fill
             priority
-            className="object-cover"
+            className="hero-drift object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/75 to-background" />
+          <div className="hero-overlay absolute inset-0" />
         </div>
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-start gap-8 px-5 md:flex-row md:items-center md:justify-between md:px-6">
           <div className="max-w-2xl">
             <div className="text-xs font-medium tracking-[0.18em] text-gold uppercase">
               Школа
             </div>
-            <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight md:text-6xl">
+            <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-[#f6f1e8] md:text-6xl">
               Учись так, как тебе удобно
             </h1>
-            <p className="mt-4 text-lg text-foreground/60">
+            <p className="mt-4 text-lg text-[#f6f1e8]/75">
               Пробный урок · записанные курсы · живые программы с преподом ·
               разовые уроки · вебинары и концерты.
             </p>
@@ -181,7 +181,7 @@ export default function LearningPage() {
       </Section>
 
       {/* C) Live with teacher */}
-      <Section id="live" className="bg-[#eef4fb]">
+      <Section id="live">
         <SectionHeader
           eyebrow="С преподавателем"
           title="Живые курсы · онлайн и офлайн"
@@ -267,7 +267,7 @@ export default function LearningPage() {
       </Section>
 
       {/* E) Events */}
-      <Section id="events" className="bg-[#eef4fb] pb-8">
+      <Section id="events" className="pb-8">
         <SectionHeader
           eyebrow="Афиша"
           title="Вебинары · семинары · концерты"

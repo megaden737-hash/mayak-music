@@ -24,7 +24,7 @@ export default function StudiosPage() {
             alt="Студии Mayak"
             fill
             priority
-            className="object-cover"
+            className="hero-drift object-cover"
             sizes="100vw"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#090a0c]/85 via-[#090a0c]/45 to-[#090a0c]/20" />

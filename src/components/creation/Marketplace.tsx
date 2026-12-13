@@ -105,7 +105,7 @@ export function Marketplace() {
           {beats.map((b) => (
             <article
               key={b.id}
-              className="group overflow-hidden rounded-3xl border border-foreground/10 bg-navy-elevated transition hover:border-foreground/20"
+              className="card-lift group overflow-hidden border border-foreground/10 bg-navy-elevated"
             >
               <div
                 className="relative flex aspect-square flex-col justify-between p-4"

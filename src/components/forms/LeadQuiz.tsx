@@ -115,7 +115,7 @@ export function LeadQuiz({ compact = false }: { compact?: boolean }) {
                 key={opt.id}
                 type="button"
                 onClick={() => pick(opt.id, opt.next)}
-                className="group flex items-center justify-between rounded-2xl border border-foreground/10 bg-navy-elevated px-5 py-4 text-left transition hover:border-gold/40 hover:bg-gold/5"
+                className="group flex min-h-14 items-center justify-between rounded-2xl border border-foreground/10 bg-background px-5 py-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-gold/50 hover:bg-gold/10"
               >
                 <span className="font-medium text-foreground/90 group-hover:text-foreground">
                   {opt.label}

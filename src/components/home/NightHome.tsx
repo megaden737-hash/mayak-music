@@ -52,13 +52,14 @@ export function NightHome() {
           alt="Зал Mayak на Красном Октябре"
           fill
           priority
-          className="object-cover"
+          className="hero-drift object-cover"
           sizes="100vw"
         />
         <div className="hero-overlay absolute inset-0" />
+        <div className="lamp-pulse pointer-events-none absolute top-24 right-[12%] h-40 w-40 rounded-full bg-[#e2a04a]/30 blur-3xl" />
         <div className="relative z-10 mx-auto flex min-h-[88svh] max-w-7xl flex-col justify-end px-5 pt-28 pb-10 md:px-6 md:pb-14">
-          <p className="text-sm text-[#f3ecdf]/80">Москва · Красный Октябрь · с {SITE.since}</p>
-          <h1 className="mt-3 max-w-4xl font-display text-[clamp(2.6rem,7vw,5.4rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-[#f6f1e8]">
+          <p className="rise text-sm text-[#f3ecdf]/80">Москва · Красный Октябрь · с {SITE.since}</p>
+          <h1 className="rise mt-3 max-w-4xl font-display text-[clamp(2.6rem,7vw,5.4rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-[#f6f1e8]" style={{ animationDelay: "80ms" }}>
             Профессиональная студия и команда артиста на Красном Октябре
           </h1>
           <p className="mt-5 max-w-xl text-lg text-[#f6f1e8]/75">
@@ -73,23 +74,26 @@ export function NightHome() {
             <Link
               key={door.title}
               href={door.href}
-              className="group relative min-h-[340px] overflow-hidden border-foreground/10 md:border-r md:last:border-r-0"
+              className="door group relative min-h-[420px] overflow-hidden"
             >
               <Image
                 src={door.image}
                 alt=""
                 fill
-                className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                className="object-cover transition duration-700 ease-out group-hover:scale-[1.06]"
                 sizes="(max-width:768px) 100vw, 25vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#090a0c] via-[#090a0c]/55 to-[#090a0c]/10" />
-              <div className="relative flex h-full min-h-[340px] flex-col justify-end p-6 text-[#f6f1e8]">
+              <div className="relative flex h-full min-h-[420px] flex-col justify-end p-6 text-[#f6f1e8] md:p-7">
                 <div className="text-sm text-[#e2a04a]">{door.kicker}</div>
                 <h2 className="mt-1 font-display text-4xl font-semibold tracking-tight">{door.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#f6f1e8]/75">{door.text}</p>
                 <div className="mt-4 flex items-end justify-between gap-3">
                   <span className="text-sm font-semibold">{door.price}</span>
-                  <span className="text-sm text-[#e2a04a]">{door.cta}</span>
+                  <span className="door-cta text-sm text-[#e2a04a]">
+                    {door.cta}
+                    <span aria-hidden>→</span>
+                  </span>
                 </div>
               </div>
             </Link>
@@ -129,7 +133,7 @@ export function NightHome() {
                   src={studio.images[0]}
                   alt={studio.name}
                   fill
-                  className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.05]"
                   sizes="33vw"
                 />
               </div>
