@@ -9,11 +9,11 @@ const variants: Record<Variant, string> = {
   primary:
     "btn-glow bg-gold !text-white hover:bg-gold-hot hover:!text-white active:!text-white focus-visible:!text-white disabled:!text-white/80 [&_svg]:!text-white",
   secondary:
-    "bg-foreground/5 text-foreground hover:bg-foreground/10 border border-foreground/12",
+    "bg-foreground/5 text-foreground hover:bg-foreground/10 border border-foreground/12 hover:border-foreground/20",
   ghost:
     "bg-transparent text-foreground/80 hover:text-foreground hover:bg-foreground/5",
   outline:
-    "bg-transparent text-foreground border border-foreground/20 hover:border-gold hover:bg-gold-soft",
+    "bg-transparent text-foreground border border-foreground/20 hover:border-gold hover:bg-gold-soft hover:text-gold",
 };
 
 const sizes: Record<Size, string> = {
@@ -57,12 +57,10 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
   } = props;
 
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex items-center justify-center gap-2 font-semibold transition-all duration-250 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none",
     variants[variant],
     sizes[size],
     className,
-    variant === "primary" &&
-      "btn-glow !text-white hover:!text-white [&_svg]:!text-white",
   );
 
   if ("href" in props && props.href) {
