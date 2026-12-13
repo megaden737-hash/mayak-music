@@ -55,13 +55,7 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <a href={SITE.phoneHref} className="hidden text-sm text-foreground xl:inline">
-              {SITE.phone}
-            </a>
-            <Button href="/studios#booking" size="sm" className="hidden md:inline-flex">
-              Запросить слот
-            </Button>
+          <div className="flex items-center gap-2">
             <ThemeToggle className="hidden sm:flex" />
             <button
               type="button"

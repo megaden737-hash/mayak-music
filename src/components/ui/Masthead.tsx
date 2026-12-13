@@ -19,18 +19,18 @@ export function Masthead({
   actions?: ReactNode;
 }) {
   return (
-    <section className="grid border-b border-foreground/10 lg:grid-cols-[1fr_360px]">
-      <div className="px-5 pt-28 pb-12 md:px-8 md:pt-32 md:pb-16">
-        <div className="font-mono text-[11px] tracking-[0.16em] text-accent uppercase">{index}</div>
-        <div className="mt-3 font-mono text-[11px] tracking-[0.14em] text-foreground/45 uppercase">{kicker}</div>
-        <h1 className="mt-6 max-w-[14ch] font-display text-[clamp(2.8rem,5.5vw,5rem)] font-light">
+    <section className="grid min-h-[78svh] border-b border-foreground/10 lg:grid-cols-2">
+      <div className="flex flex-col justify-end px-5 pt-28 pb-10 md:px-10 lg:px-14 lg:pb-16">
+        <div className="text-sm text-gold">{index}</div>
+        <div className="mt-3 text-sm text-foreground/55">{kicker}</div>
+        <h1 className="mt-4 max-w-[12ch] font-display text-[clamp(3.2rem,6vw,5.8rem)] leading-[0.88]">
           {title}
         </h1>
-        <p className="mt-5 max-w-lg text-lg text-foreground/70">{text}</p>
+        <p className="mt-5 max-w-md text-lg leading-relaxed text-foreground/70">{text}</p>
         {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
       </div>
-      <div className="relative min-h-64">
-        <Image src={image} alt={imageAlt} fill priority className="object-cover grayscale" sizes="360px" />
+      <div className="relative min-h-[42vh] lg:min-h-0">
+        <Image src={image} alt={imageAlt} fill priority className="object-cover" sizes="50vw" />
       </div>
     </section>
   );

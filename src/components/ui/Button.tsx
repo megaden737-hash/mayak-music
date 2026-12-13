@@ -17,9 +17,9 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-sm rounded-none",
-  md: "h-12 px-5 text-sm rounded-none",
-  lg: "h-14 px-6 text-[15px] rounded-none",
+  sm: "h-10 px-4 text-sm rounded-sm",
+  md: "h-12 px-5 text-sm rounded-sm",
+  lg: "h-14 px-7 text-base rounded-sm",
 };
 
 type CommonProps = {

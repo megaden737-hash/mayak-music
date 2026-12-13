@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Onest, Unbounded } from "next/font/google";
+import { Manrope, Unbounded } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TelegramFloat } from "@/components/layout/TelegramFloat";
@@ -7,7 +7,7 @@ import { MobileDock } from "@/components/layout/MobileDock";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import "./globals.css";
 
-const onest = Onest({
+const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
   variable: "--font-sans",
   display: "swap",
@@ -17,14 +17,7 @@ const unbounded = Unbounded({
   subsets: ["latin", "cyrillic"],
   variable: "--font-display",
   display: "swap",
-  weight: ["300", "400", "500"],
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-mono",
-  display: "swap",
-  weight: ["400", "500"],
+  weight: ["500", "600", "700"],
 });
 
 const siteUrl =
@@ -101,7 +94,7 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${onest.variable} ${unbounded.variable} ${mono.variable}`}
+      className={`${manrope.variable} ${unbounded.variable}`}
       suppressHydrationWarning
       data-theme="dark"
     >
