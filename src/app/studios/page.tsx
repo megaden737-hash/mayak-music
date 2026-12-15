@@ -7,6 +7,7 @@ import { Section, SectionHeader } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Masthead } from "@/components/ui/Masthead";
 import { BookingCalendar } from "@/components/studios/BookingCalendar";
+import { AgencyOffer } from "@/components/city/AgencyOffer";
 
 export const metadata: Metadata = {
   title: "Студии",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default function StudiosPage() {
   return (
     <>
+      <div className="only-moscow">
       {/* Hero */}
       <Masthead
         index="01 — Студии"
@@ -184,6 +186,10 @@ export default function StudiosPage() {
         />
         <BookingCalendar />
       </Section>
+    </div>
+    <div className="only-world">
+      <AgencyOffer />
+    </div>
     </>
   );
 }

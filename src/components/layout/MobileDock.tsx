@@ -34,7 +34,14 @@ export function MobileDock() {
               )}
             >
               <Icon size={18} />
-              {item.label}
+              {item.href === "/studios" ? (
+                <>
+                  <span className="only-moscow">Студия</span>
+                  <span className="only-world">Услуги</span>
+                </>
+              ) : (
+                item.label
+              )}
             </Link>
           );
         })}

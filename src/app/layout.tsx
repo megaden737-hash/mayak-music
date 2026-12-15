@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { TelegramFloat } from "@/components/layout/TelegramFloat";
 import { MobileDock } from "@/components/layout/MobileDock";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
+import { CityGate } from "@/components/city/CityGate";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -83,6 +84,18 @@ const themeInitScript = `
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'dark');
   }
+  try {
+    var raw = localStorage.getItem('mayak-city');
+    var city = raw ? JSON.parse(raw) : null;
+    if (!city || (city.mode !== 'moscow' && city.mode !== 'world') || !city.name) {
+      document.documentElement.setAttribute('data-city', 'ask');
+    } else {
+      document.documentElement.setAttribute('data-city', city.mode);
+      document.documentElement.setAttribute('data-city-name', city.name);
+    }
+  } catch (err) {
+    document.documentElement.setAttribute('data-city', 'ask');
+  }
 })();
 `;
 
@@ -103,11 +116,14 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <YandexMetrika />
-        <Header />
-        <main className="pb-20 md:pb-0">{children}</main>
-        <Footer />
-        <TelegramFloat />
-        <MobileDock />
+        <div className="site-chrome">
+          <Header />
+          <main className="pb-20 md:pb-0">{children}</main>
+          <Footer />
+          <TelegramFloat />
+          <MobileDock />
+        </div>
+        <CityGate />
       </body>
     </html>
   );

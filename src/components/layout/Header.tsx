@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { CityButton } from "@/components/city/CityGate";
 
 export function Header() {
   const pathname = usePathname();
@@ -31,9 +32,7 @@ export function Header() {
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-5 md:px-8">
           <div className="flex items-baseline gap-4">
             <Logo size="sm" />
-            <div className="hidden text-xs text-foreground/45 md:block">
-              {SITE.city} · с {SITE.since}
-            </div>
+            <CityButton className="text-xs text-foreground/70 underline decoration-foreground/20 underline-offset-4 hover:text-gold" />
           </div>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Основное меню">
@@ -49,7 +48,14 @@ export function Header() {
                     active ? "text-gold" : "text-foreground/70 hover:text-foreground",
                   )}
                 >
-                  {item.label}
+                  {item.href === "/studios" ? (
+                    <>
+                      <span className="only-moscow">Студии</span>
+                      <span className="only-world">Услуги</span>
+                    </>
+                  ) : (
+                    item.label
+                  )}
                 </Link>
               );
             })}
@@ -89,7 +95,14 @@ export function Header() {
                     active ? "text-gold" : "text-foreground hover:text-gold",
                   )}
                 >
-                  {item.label}
+                  {item.href === "/studios" ? (
+                    <>
+                      <span className="only-moscow">Студии</span>
+                      <span className="only-world">Услуги</span>
+                    </>
+                  ) : (
+                    item.label
+                  )}
                 </Link>
               );
             })}
