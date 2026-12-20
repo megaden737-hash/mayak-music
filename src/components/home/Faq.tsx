@@ -14,7 +14,7 @@ export function Faq() {
       <SectionHeader
         eyebrow="FAQ"
         title="Частые вопросы"
-        description="Коротко о брони, ценах, сроках и формате работы."
+        description="Бронь, цены, сроки и формат работы."
       />
       <div className="divide-y divide-foreground/10 border-y border-foreground/10">
         {FAQ.map((item, i) => {
@@ -24,7 +24,7 @@ export function Faq() {
               <button
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left md:px-6"
+                className="flex min-h-14 w-full items-center justify-between gap-4 px-1 py-5 text-left md:px-2"
                 aria-expanded={isOpen}
               >
                 <span className="font-medium text-foreground/90">{item.q}</span>
@@ -43,7 +43,7 @@ export function Faq() {
                 )}
               >
                 <div className="overflow-hidden">
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-foreground/55 md:px-6">
+                  <p className="px-1 pb-5 text-sm leading-relaxed text-foreground/55 md:px-2">
                     {item.a}
                   </p>
                 </div>

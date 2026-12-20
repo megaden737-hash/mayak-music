@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { Manrope, Unbounded } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { TelegramFloat } from "@/components/layout/TelegramFloat";
 import { MobileDock } from "@/components/layout/MobileDock";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
-import { CityGate } from "@/components/city/CityGate";
+import { CityProvider } from "@/components/city/CityProvider";
+import { OG_IMAGE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -21,11 +21,8 @@ const unbounded = Unbounded({
   weight: ["500", "600", "700"],
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://mayak-music.vercel.app";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Mayak Music — студия на Красном Октябре",
     template: "%s · Mayak Music",
@@ -41,28 +38,24 @@ export const metadata: Metadata = {
     "продвижение артиста",
     "Mayak Music",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    url: siteUrl,
+    url: SITE_URL,
     siteName: "Mayak Music",
     title: "Mayak Music — студия на Красном Октябре",
     description:
-      "Бронь онлайн · от 900 ₽/час. Запись, репетиции, продакшн и продвижение.",
-    images: [
-      {
-        url: "/images/hero/hero-main.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Mayak Music",
-      },
-    ],
+      "Студия на Красном Октябре с 2019. Залы от 900 ₽/час, биты, школа и релиз.",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mayak Music",
-    description: "Студия и музыкальное агентство в Москве",
-    images: ["/images/hero/hero-main.jpg"],
+    description: "Студия и команда артиста на Красном Октябре",
+    images: [OG_IMAGE.url],
   },
   icons: {
     icon: [{ url: "/favicon.ico" }, { url: "/icon.png", type: "image/png" }],
@@ -74,7 +67,6 @@ export const metadata: Metadata = {
   },
 };
 
-/** Prevent FOUC: default light, restore saved theme before paint */
 const themeInitScript = `
 (function(){
   try {
@@ -87,14 +79,16 @@ const themeInitScript = `
   try {
     var raw = localStorage.getItem('mayak-city');
     var city = raw ? JSON.parse(raw) : null;
-    if (!city || (city.mode !== 'moscow' && city.mode !== 'world') || !city.name) {
-      document.documentElement.setAttribute('data-city', 'ask');
+    if (city && city.mode === 'world') {
+      document.documentElement.setAttribute('data-city', 'world');
+      document.documentElement.setAttribute('data-city-name', city.name || 'Другой город');
     } else {
-      document.documentElement.setAttribute('data-city', city.mode);
-      document.documentElement.setAttribute('data-city-name', city.name);
+      document.documentElement.setAttribute('data-city', 'moscow');
+      document.documentElement.setAttribute('data-city-name', 'Москва');
     }
   } catch (err) {
-    document.documentElement.setAttribute('data-city', 'ask');
+    document.documentElement.setAttribute('data-city', 'moscow');
+    document.documentElement.setAttribute('data-city-name', 'Москва');
   }
 })();
 `;
@@ -110,20 +104,23 @@ export default function RootLayout({
       className={`${manrope.variable} ${unbounded.variable}`}
       suppressHydrationWarning
       data-theme="dark"
+      data-city="moscow"
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <YandexMetrika />
-        <div className="site-chrome">
-          <Header />
-          <main className="pb-20 md:pb-0">{children}</main>
-          <Footer />
-          <TelegramFloat />
-          <MobileDock />
-        </div>
-        <CityGate />
+        <CityProvider>
+          <div className="site-chrome">
+            <Header />
+            <main className="overflow-x-clip pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
+              {children}
+            </main>
+            <Footer />
+            <MobileDock />
+          </div>
+        </CityProvider>
       </body>
     </html>
   );

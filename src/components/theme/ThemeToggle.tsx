@@ -42,11 +42,10 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={theme === "light" ? "Включить тёмную тему" : "Включить светлую тему"}
       title={theme === "light" ? "Тёмная тема" : "Светлая тема"}
       className={cn(
-        "flex h-9 w-9 items-center justify-center rounded-xl border border-foreground/12 text-foreground transition hover:bg-foreground/5",
+        "flex h-11 w-11 items-center justify-center border border-foreground/12 text-foreground transition hover:bg-foreground/5",
         className,
       )}
     >
-      {/* Avoid hydration mismatch flash: show sun until mounted */}
       {!mounted || theme === "dark" ? (
         <Sun size={17} strokeWidth={2} />
       ) : (

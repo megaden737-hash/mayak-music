@@ -3,75 +3,74 @@ import Image from "next/image";
 import { Users, Ruler } from "lucide-react";
 import { SITE, STUDIOS, STUDIO_PACKS } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
+import { pageMeta } from "@/lib/site";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Masthead } from "@/components/ui/Masthead";
 import { BookingCalendar } from "@/components/studios/BookingCalendar";
 import { AgencyOffer } from "@/components/city/AgencyOffer";
+import { CitySwitch } from "@/components/city/CityProvider";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Студии",
   description:
-    "Три профессиональные студии Mayak на Красном Октябре. Прозрачные цены, онлайн-бронирование.",
-};
+    "Три зала Mayak на Красном Октябре: Small, Medium и Large. Репетиции от 900 ₽/час, запись, календарь брони.",
+  path: "/studios",
+});
 
-export default function StudiosPage() {
+function StudiosMoscow() {
   return (
     <>
-      <div className="only-moscow">
-      {/* Hero */}
       <Masthead
         index="01 — Студии"
         kicker={SITE.address}
         title="Три зала"
-        text="Запись и репетиции с понятной ценой. Кнопка отправляет запрос слота: оплата на сайте не списывается, время подтверждаем в Telegram."
+        text="Запись и репетиции с понятной ценой. Выбери слот в календаре — свободное время подтвердим в Telegram."
         image="/images/studios/large/large-1.jpg"
-        imageAlt="Большой зал Mayak"
+        imageAlt="Большой зал Mayak Large"
         actions={
           <>
             <Button href="#booking" size="lg">
-              Запросить слот
+              Забронировать зал
             </Button>
-            <Button href="/apply" variant="outline" size="lg">
-              Бесплатная экскурсия
+            <Button href="/apply" variant="outline" size="lg" className="border-[#f4efe6]/45 !text-[#f4efe6]">
+              Экскурсия по студии
             </Button>
           </>
         }
       />
 
-      {/* Location */}
-      <Section className="pt-0">
+      <Section className="pt-10">
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="relative h-56 overflow-hidden rounded-3xl md:h-72">
+          <div className="relative h-56 overflow-hidden md:h-72">
             <Image
               src="/images/studios/red-oct/krasny_oktyabr_1.jpeg"
               alt="Красный Октябрь"
               fill
               className="object-cover"
-              sizes="50vw"
+              sizes="(max-width:768px) 100vw, 50vw"
             />
           </div>
-          <div className="relative h-56 overflow-hidden rounded-3xl md:h-72">
+          <div className="relative h-56 overflow-hidden md:h-72">
             <Image
               src="/images/studios/red-oct/krasny_oktyabr_2.jpg"
-              alt="Креативный кластер"
+              alt="Корпуса Красного Октября"
               fill
               className="object-cover"
-              sizes="50vw"
+              sizes="(max-width:768px) 100vw, 50vw"
             />
           </div>
         </div>
-        <p className="mt-4 text-center text-sm text-foreground/40">
-          Креативный кластер Красный Октябрь · в центре Москвы
+        <p className="mt-4 text-center text-sm text-foreground/45">
+          Креативный кластер Красный Октябрь · {SITE.metro.join(" · ")}
         </p>
       </Section>
 
-      {/* Studio cards */}
       <Section className="pt-8">
         <SectionHeader
           eyebrow="Пространства"
           title="Выбери студию"
-          description="Цены фиксированные. Пакеты часов — со скидкой."
+          description="Почасовые тарифы и пакеты часов со скидкой."
         />
 
         <div className="space-y-8">
@@ -79,7 +78,7 @@ export default function StudiosPage() {
             <article
               key={studio.id}
               id={studio.id}
-              className="overflow-hidden rounded-[1.75rem] border border-foreground/10 bg-navy-elevated"
+              className="overflow-hidden border border-foreground/10 bg-navy-elevated"
             >
               <div className="grid lg:grid-cols-5">
                 <div className="flex flex-col justify-between p-6 md:p-8 lg:col-span-2">
@@ -87,9 +86,7 @@ export default function StudiosPage() {
                     <div className="text-xs tracking-[0.16em] text-gold uppercase">
                       {studio.label}
                     </div>
-                    <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight md:text-4xl">
-                      {studio.name}
-                    </h2>
+                    <h2 className="mt-2 font-display text-3xl md:text-4xl">{studio.name}</h2>
                     <p className="mt-3 text-sm leading-relaxed text-foreground/55">
                       {studio.description}
                     </p>
@@ -105,7 +102,7 @@ export default function StudiosPage() {
                       {studio.features.map((f) => (
                         <span
                           key={f}
-                          className="rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs text-foreground/70"
+                          className="border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs text-foreground/70"
                         >
                           {f}
                         </span>
@@ -127,10 +124,10 @@ export default function StudiosPage() {
                       </span>
                     </div>
                     {"note" in studio && studio.note && (
-                      <p className="text-xs text-foreground/40">{studio.note}</p>
+                      <p className="text-xs text-foreground/45">{studio.note}</p>
                     )}
                     <Button href="#booking" className="mt-2 w-full">
-                      Запросить {studio.name}
+                      Забронировать {studio.name}
                     </Button>
                   </div>
                 </div>
@@ -140,7 +137,7 @@ export default function StudiosPage() {
                     <div key={src + i} className="relative aspect-[4/3] bg-navy-elevated">
                       <Image
                         src={src}
-                        alt={`${studio.name} фото ${i + 1}`}
+                        alt={`${studio.name}, фото ${i + 1}`}
                         fill
                         className="object-cover"
                         sizes="(max-width:1024px) 50vw, 30vw"
@@ -154,20 +151,16 @@ export default function StudiosPage() {
         </div>
       </Section>
 
-      {/* Packs */}
       <Section className="pt-0">
         <SectionHeader
           eyebrow="Пакеты"
-          title="Бери часы пакетом — дешевле"
+          title="Часы пакетом — дешевле"
           description="Скидка применяется к выбранной студии и типу сессии."
         />
         <div className="grid gap-4 sm:grid-cols-3">
           {STUDIO_PACKS.map((p) => (
-            <div
-              key={p.hours}
-              className="rounded-3xl border border-foreground/10 bg-navy-elevated p-6 text-center"
-            >
-              <div className="font-display text-3xl font-semibold">{p.label}</div>
+            <div key={p.hours} className="border border-foreground/10 bg-navy-elevated p-6 text-center">
+              <div className="font-display text-3xl">{p.label}</div>
               <div className="mt-2 text-gold">−{p.discount}%</div>
               <Button href="#booking" variant="outline" size="sm" className="mt-5">
                 Выбрать
@@ -177,19 +170,18 @@ export default function StudiosPage() {
         </div>
       </Section>
 
-      {/* Booking */}
       <Section id="booking" className="pb-24">
         <SectionHeader
           eyebrow="Бронь"
-          title="Запросить время"
-          description="Это заявка, не оплаченная бронь. Нельзя выбрать прошедший час и интервал, который не влезает в рабочий день. В заявке будут студия, дата, время, часы и сумма."
+          title="Выбрать время"
+          description="Укажи зал, день и длительность. Сумма считается сразу, слот подтверждаем в Telegram."
         />
         <BookingCalendar />
       </Section>
-    </div>
-    <div className="only-world">
-      <AgencyOffer />
-    </div>
     </>
   );
+}
+
+export default function StudiosPage() {
+  return <CitySwitch moscow={<StudiosMoscow />} world={<AgencyOffer />} />;
 }

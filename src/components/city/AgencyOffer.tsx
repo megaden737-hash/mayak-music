@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CREATION_SERVICES, PROMO_PACKAGES, SITE } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
-import { CityName } from "@/components/city/CityGate";
+import { CityName } from "@/components/city/CityProvider";
 
 export function AgencyOffer() {
   return (
@@ -11,15 +11,16 @@ export function AgencyOffer() {
         <p className="text-sm text-gold">
           <CityName /> · залов здесь нет
         </p>
-        <h1 className="mt-4 max-w-[14ch] font-display text-[clamp(3rem,6vw,5.6rem)] leading-[0.88]">
+        <h1 className="mt-4 max-w-[14ch] font-display text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.9]">
           Услуги по всему миру
         </h1>
         <p className="mt-5 max-w-xl text-lg text-foreground/70">
-          Студии Mayak стоят только в Москве, на Красном Октябре. Из твоего города можно заказать трек, бит, обложку, обучение онлайн и релиз.
+          Студии Mayak стоят в Москве, на Красном Октябре. Из другого города можно
+          заказать трек, бит, обложку, обучение онлайн и релиз.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button href="/apply" size="lg">
-            Оставить заявку
+            Обсудить проект
           </Button>
           <Button href="/learning#trial" variant="outline" size="lg">
             Пробный урок онлайн
@@ -46,9 +47,9 @@ export function AgencyOffer() {
         </div>
 
         <p className="mt-8 text-sm text-foreground/50">
-          Если ты в Москве или приедешь — смени город в шапке, откроются залы. {SITE.address}.
+          Если ты в Москве или приедешь — переключи город в шапке, откроются залы. {SITE.address}.
         </p>
-        <Link href="/creation" className="mt-4 inline-block text-gold">
+        <Link href="/creation" className="mt-4 inline-flex min-h-11 items-center text-gold">
           В каталог →
         </Link>
       </div>

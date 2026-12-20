@@ -19,18 +19,24 @@ export function Masthead({
   actions?: ReactNode;
 }) {
   return (
-    <section className="grid min-h-[78svh] border-b border-foreground/10 lg:grid-cols-2">
-      <div className="flex flex-col justify-end px-5 pt-28 pb-10 md:px-10 lg:px-14 lg:pb-16">
+    <section className="relative isolate min-h-[78svh] overflow-hidden border-b border-foreground/10">
+      <Image
+        src={image}
+        alt={imageAlt}
+        fill
+        priority
+        className="object-cover"
+        sizes="100vw"
+      />
+      <div className="hero-overlay absolute inset-0" />
+      <div className="relative mx-auto flex min-h-[78svh] max-w-[1440px] flex-col justify-end px-5 pt-28 pb-12 md:px-10 lg:px-14 lg:pb-16">
         <div className="text-sm text-gold">{index}</div>
-        <div className="mt-3 text-sm text-foreground/55">{kicker}</div>
-        <h1 className="mt-4 max-w-[12ch] font-display text-[clamp(3.2rem,6vw,5.8rem)] leading-[0.88]">
+        <div className="mt-3 text-sm text-[#f4efe6]/70">{kicker}</div>
+        <h1 className="mt-4 max-w-[14ch] font-display text-[clamp(2.6rem,7vw,5.6rem)] leading-[0.9] text-[#f4efe6]">
           {title}
         </h1>
-        <p className="mt-5 max-w-md text-lg leading-relaxed text-foreground/70">{text}</p>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#f4efe6]/78">{text}</p>
         {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
-      </div>
-      <div className="relative min-h-[42vh] lg:min-h-0">
-        <Image src={image} alt={imageAlt} fill priority className="object-cover" sizes="50vw" />
       </div>
     </section>
   );

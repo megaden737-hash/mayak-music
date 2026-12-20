@@ -2,120 +2,130 @@ import Image from "next/image";
 import Link from "next/link";
 import { CREATION_SERVICES, LABEL_STATS, PROMO_PACKAGES, SITE } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
-import { CityName } from "@/components/city/CityGate";
+import { CityName } from "@/components/city/CityProvider";
 import { Button } from "@/components/ui/Button";
+import { Cases } from "@/components/home/Cases";
+import { Testimonials } from "@/components/home/Testimonials";
 
-const DOORS = [
+const ENTRIES = [
   {
     href: "/creation#services",
-    index: "01",
-    kicker: "Удалённо",
-    title: "Сделать трек",
-    text: "Песня, аранжировка, вокал и сведение. Файлы и правки — онлайн.",
+    title: "Трек под ключ",
     price: "от 45 000 ₽",
-    cta: "Смотреть пакет",
     image: "/images/studios/creation-hero.jpg",
+    alt: "Продакшн Mayak",
   },
   {
     href: "/creation",
-    index: "02",
-    kicker: "Каталог",
-    title: "Купить бит",
+    title: "Биты и песни",
     price: "от 6 500 ₽",
     image: "/images/covers/beat-cover-electronic.jpg",
+    alt: "Обложка электронного бита",
   },
   {
     href: "/learning#trial",
-    index: "03",
-    kicker: "Онлайн",
-    title: "Научиться",
-    price: "пробный бесплатно",
+    title: "Школа онлайн",
+    price: "пробный 0 ₽",
     image: "/images/team/olga.jpg",
+    alt: "Ольга, преподаватель Mayak",
   },
   {
     href: "/promotion#packages",
-    index: "04",
-    kicker: "1–3 дня",
-    title: "Выпустить",
-    price: "релиз 3 900 ₽",
+    title: "Лейбл",
+    price: "от 3 900 ₽",
     image: "/images/studios/hero.jpg",
+    alt: "Студия Mayak",
   },
 ] as const;
 
 export function AgencyHome() {
-  const [lead, ...rest] = DOORS;
-
   return (
     <>
-      <section className="grid min-h-[100svh] border-b border-foreground/10 lg:grid-cols-12">
-        <div className="relative flex flex-col justify-end bg-background px-5 pt-28 pb-10 md:px-10 lg:col-span-7 lg:px-12 lg:pb-16">
+      <section className="relative isolate min-h-[100svh] overflow-hidden">
+        <Image
+          src="/images/studios/creation-hero.jpg"
+          alt="Рабочее пространство мастерской Mayak"
+          fill
+          priority
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div className="hero-overlay absolute inset-0" />
+        <div className="relative mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-5 pt-24 pb-[calc(6.25rem+env(safe-area-inset-bottom))] md:px-10 md:pb-14">
           <p className="text-sm text-gold">
             <CityName /> · удалённо · по всему миру
           </p>
-          <h1 className="mt-5 max-w-[12ch] font-display text-[clamp(3.2rem,6.4vw,6rem)] leading-[0.86]">
+          <h1 className="mt-4 max-w-[12ch] font-display text-[clamp(2.7rem,8vw,6rem)] leading-[0.88] text-[#f4efe6]">
             Агентство для артиста
           </h1>
-          <p className="mt-6 max-w-md text-lg text-foreground/70">
-            Залы есть только в Москве. Из твоего города делаем трек, бит, школу и релиз — без привязки к студии.
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#f4efe6]/80 md:text-lg">
+            Залы стоят в Москве. Из другого города делаем трек, бит, школу и релиз.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             <Button href="/apply" size="lg">
-              Оставить заявку
+              Обсудить проект
             </Button>
-            <Button href="/creation" variant="outline" size="lg">
-              Каталог
+            <Button href="/creation" variant="outline" size="lg" className="!border-[#f4efe6]/70 !text-[#f4efe6] hover:!border-gold hover:!text-gold">
+              Смотреть каталог
+            </Button>
+            <Button href={SITE.telegram} variant="ghost" size="lg" className="!text-[#f4efe6] hover:!text-gold">
+              Telegram
             </Button>
           </div>
-        </div>
-        <div className="relative min-h-[42vh] lg:col-span-5">
-          <Image
-            src="/images/studios/creation-hero.jpg"
-            alt=""
-            fill
-            priority
-            className="object-cover"
-            sizes="50vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#090a0c] via-transparent to-transparent" />
+          <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-5 sm:grid-cols-4">
+            <div>
+              <dt className="font-display text-2xl text-[#f4efe6] md:text-3xl">с {SITE.since}</dt>
+              <dd className="mt-1 text-xs text-[#f4efe6]/65">команда Mayak</dd>
+            </div>
+            <div>
+              <dt className="font-display text-2xl text-[#f4efe6] md:text-3xl">{LABEL_STATS.releases}</dt>
+              <dd className="mt-1 text-xs text-[#f4efe6]/65">релизов</dd>
+            </div>
+            <div>
+              <dt className="font-display text-2xl text-[#f4efe6] md:text-3xl">{SITE.stats.artists}</dt>
+              <dd className="mt-1 text-xs text-[#f4efe6]/65">артистов</dd>
+            </div>
+            <div>
+              <dt className="font-display text-2xl text-[#f4efe6] md:text-3xl">онлайн</dt>
+              <dd className="mt-1 text-xs text-[#f4efe6]/65">школа, бит, релиз</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section className="grid border-b border-foreground/10 lg:grid-cols-12">
-        <Link href={lead.href} className="door group relative min-h-[480px] lg:col-span-7">
-          <Image src={lead.image} alt="" fill className="object-cover transition duration-700 group-hover:scale-[1.04]" sizes="60vw" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#090a0c] via-[#090a0c]/40 to-transparent" />
-          <div className="relative flex h-full min-h-[480px] flex-col justify-end p-6 text-[#f6f1e8] md:p-10">
-            <div className="text-sm text-[#e2a04a]">{lead.kicker}</div>
-            <h2 className="mt-2 font-display text-6xl leading-[0.88] md:text-7xl">{lead.title}</h2>
-            <p className="mt-4 max-w-sm text-sm text-[#f6f1e8]/80">{lead.text}</p>
-            <div className="mt-6 flex items-end justify-between">
-              <span className="font-display text-2xl">{lead.price}</span>
-              <span className="text-sm text-[#e2a04a]">{lead.cta} →</span>
-            </div>
-          </div>
-        </Link>
-        <div className="grid lg:col-span-5">
-          {rest.map((door) => (
-            <Link key={door.title} href={door.href} className="door group relative min-h-[200px] border-t border-white/10">
-              <Image src={door.image} alt="" fill className="object-cover transition duration-700 group-hover:scale-[1.05]" sizes="40vw" />
-              <div className="absolute inset-0 bg-[#090a0c]/60" />
-              <div className="relative flex h-full min-h-[200px] items-end justify-between p-5 text-[#f6f1e8]">
-                <div>
-                  <div className="text-sm text-[#e2a04a]">{door.index}</div>
-                  <h2 className="mt-1 font-display text-4xl">{door.title}</h2>
+      <section className="border-b border-foreground/10">
+        <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-8 md:py-20">
+          <h2 className="font-display text-4xl leading-[0.92] md:text-6xl">Что можно заказать</h2>
+          <div className="mt-8 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+            {ENTRIES.map((entry) => (
+              <Link key={entry.title} href={entry.href} className="group relative min-h-[240px] overflow-hidden">
+                <Image
+                  src={entry.image}
+                  alt={entry.alt}
+                  fill
+                  className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                  sizes="(max-width:768px) 100vw, 25vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090a0c] via-[#090a0c]/45 to-transparent" />
+                <div className="relative flex h-full min-h-[240px] flex-col justify-end p-5 text-[#f4efe6]">
+                  <div className="text-sm text-gold">{entry.price}</div>
+                  <h3 className="mt-2 font-display text-3xl">{entry.title}</h3>
                 </div>
-                <span className="text-sm">{door.price}</span>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-[1440px] px-5 py-16 md:px-8 md:py-24">
-        <h2 className="font-display text-5xl leading-[0.9] md:text-7xl">Что можно заказать</h2>
+        <h2 className="font-display text-4xl leading-[0.92] md:text-6xl">Пакеты</h2>
         <div className="mt-8 divide-y divide-foreground/10 border-y border-foreground/10">
           {CREATION_SERVICES.map((service, i) => (
-            <Link key={service.title} href="/creation#services" className="grid items-baseline gap-2 py-6 md:grid-cols-[72px_1fr_auto]">
+            <Link
+              key={service.title}
+              href="/creation#services"
+              className="grid items-baseline gap-2 py-6 md:grid-cols-[72px_1fr_auto]"
+            >
               <span className="text-sm text-gold">0{i + 1}</span>
               <span className="font-display text-3xl">{service.title}</span>
               <span>{formatPrice(service.price)}</span>
@@ -128,22 +138,30 @@ export function AgencyHome() {
           </Link>
         </div>
         <p className="mt-8 max-w-xl text-foreground/60">
-          {LABEL_STATS.releases} релизов на Яндекс Музыке. Студии на Красном Октябре — если будешь в Москве, город можно сменить в шапке.
+          {LABEL_STATS.releases} релизов на Яндекс Музыке. Если будешь в Москве, переключи город в шапке — откроются залы.
         </p>
-        <a href={LABEL_STATS.yandexUrl} className="mt-4 inline-block text-gold" target="_blank" rel="noopener noreferrer">
+        <a
+          href={LABEL_STATS.yandexUrl}
+          className="mt-4 inline-flex min-h-11 items-center text-gold"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Каталог лейбла →
         </a>
       </section>
 
+      <Cases />
+      <Testimonials />
+
       <section className="border-t border-foreground/10 px-5 py-16 md:px-12">
-        <h2 className="font-display text-5xl">На связи</h2>
+        <h2 className="font-display text-4xl md:text-5xl">На связи</h2>
         <div className="mt-6 space-y-2">
           {SITE.phones.map((p) => (
-            <a key={p.href} href={p.href} className="block font-display text-3xl hover:text-gold">
+            <a key={p.href} href={p.href} className="block min-h-11 font-display text-3xl hover:text-gold">
               {p.label}
             </a>
           ))}
-          <a href={SITE.telegram} className="mt-3 inline-block text-gold">
+          <a href={SITE.telegram} className="mt-3 inline-flex min-h-11 items-center text-gold">
             Telegram {SITE.telegramHandle}
           </a>
         </div>
