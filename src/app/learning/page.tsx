@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Masthead } from "@/components/ui/Masthead";
 import { Button } from "@/components/ui/Button";
 import { SchoolEntry } from "@/components/learning/SchoolEntry";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Школа",
   description:
-    "Пробный урок Mayak: 45 минут бесплатно, онлайн или в студии. Вокал, битмейкинг, звук, гитара и другие направления.",
-};
+    "Школа Mayak: пробный урок 45 минут бесплатно, курсы вокала, битмейкинга, звука и разовые занятия.",
+  path: "/learning",
+});
 
 export default function LearningPage() {
   return (
@@ -16,7 +18,7 @@ export default function LearningPage() {
         index="Школа"
         kicker="45 минут · бесплатно"
         title="Пробный урок"
-        text="Выбери направление и оставь контакт. Познакомишься с преподавателем — без курса, абонемента и цен на этой странице."
+        text="Выбери направление и оставь контакт. Познакомишься с преподавателем онлайн или в студии на Красном Октябре."
         image="/images/team/haaris.jpg"
         imageAlt="Харис, преподаватель Mayak"
         actions={

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Gift } from "lucide-react";
 import { Masthead } from "@/components/ui/Masthead";
 import { CREATION_SERVICES } from "@/lib/data";
 import { formatPrice } from "@/lib/utils";
+import { pageMeta } from "@/lib/site";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { Marketplace } from "@/components/creation/Marketplace";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Мастерская",
   description:
-    "Биты, песни под ключ, дизайн и съёмки. Маркетплейс готовых треков Mayak Music.",
-};
+    "Биты от 6 500 ₽, песни под ключ, обложки и съёмки. Каталог Mayak Music.",
+  path: "/creation",
+});
 
 export default function CreationPage() {
   return (
@@ -20,7 +21,7 @@ export default function CreationPage() {
         index="02 — Мастерская"
         kicker="Биты, песни, обложки, рилсы"
         title="Купи или закажи"
-        text="Аудиофайлов на сайте нет — отрывок пришлём в Telegram. Цена и состав пакета видны до заявки."
+        text="Готовые биты и песни с ценой на карточке. Сниппет пришлём в Telegram — так удобнее послушать до покупки."
         image="/images/studios/creation-hero.jpg"
         imageAlt="Мастерская Mayak"
         actions={
@@ -28,37 +29,31 @@ export default function CreationPage() {
             <Button href="#marketplace" size="lg">
               Каталог
             </Button>
-            <Button href="#services" variant="outline" size="lg">
+            <Button href="#services" variant="outline" size="lg" className="border-[#f4efe6]/45 !text-[#f4efe6]">
               Услуги под ключ
             </Button>
           </>
         }
       />
 
-      {/* Lead magnets */}
-      <Section className="pt-0">
+      <Section className="pt-10">
         <div className="grid gap-4 md:grid-cols-2">
-          <div className="flex items-start gap-4 rounded-3xl border border-gold/20 bg-gold/5 p-6">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold !text-white">
-              <Gift size={20} />
-            </div>
-            <div>
-              <h3 className="font-semibold">5 бесплатных битов</h3>
-              <p className="mt-1 text-sm text-foreground/55">
-                Оставь заявку — пришлём пак в Telegram. Для практики и демо.
-              </p>
-              <Button href="/apply" size="sm" className="mt-4">
-                Запросить пак
-              </Button>
-            </div>
+          <div className="border border-gold/20 bg-gold/5 p-6">
+            <h3 className="font-semibold">5 бесплатных битов</h3>
+            <p className="mt-1 text-sm text-foreground/55">
+              Оставь заявку — пришлём пак в Telegram для практики и демо.
+            </p>
+            <Button href="/apply" size="sm" className="mt-4">
+              Запросить пак
+            </Button>
           </div>
-          <div className="rounded-3xl border border-foreground/10 bg-navy-elevated p-6">
+          <div className="border border-foreground/10 bg-navy-elevated p-6">
             <h3 className="font-semibold">Прайс на продакшн</h3>
             <p className="mt-1 text-sm text-foreground/55">
-              Актуальные пакеты на сайте. Нужен PDF или кастом — напиши менеджеру.
+              Актуальные пакеты собраны ниже. Если нужен кастом — напиши менеджеру.
             </p>
             <Button href="/apply" variant="outline" size="sm" className="mt-4">
-              Запросить прайс
+              Обсудить задачу
             </Button>
           </div>
         </div>
@@ -68,18 +63,13 @@ export default function CreationPage() {
         <SectionHeader
           eyebrow="Под ключ"
           title="4 услуги для релиза"
-          description="Фиксированные пакеты. Без «от» и размытых смет."
+          description="Фиксированные пакеты с составом работ."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CREATION_SERVICES.map((s) => (
-            <div
-              key={s.title}
-              className="flex flex-col rounded-3xl border border-foreground/10 bg-navy-elevated p-6"
-            >
-              <h3 className="font-display text-xl font-semibold">{s.title}</h3>
-              <div className="mt-2 font-display text-2xl font-semibold text-gold">
-                {formatPrice(s.price)}
-              </div>
+            <div key={s.title} className="flex flex-col border border-foreground/10 bg-navy-elevated p-6">
+              <h3 className="font-display text-xl">{s.title}</h3>
+              <div className="mt-2 font-display text-2xl text-gold">{formatPrice(s.price)}</div>
               <ul className="mt-4 flex-1 space-y-2 text-sm text-foreground/55">
                 {s.items.map((item) => (
                   <li key={item} className="flex gap-2">

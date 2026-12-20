@@ -5,7 +5,13 @@ import { CalendarDays, Clock, Check } from "lucide-react";
 import { SITE, STUDIOS } from "@/lib/data";
 import { submitLead } from "@/lib/leads";
 import { formatPrice } from "@/lib/utils";
+import {
+  FIELD_ERRORS,
+  isValidName,
+  isValidPhoneOrTelegram,
+} from "@/lib/validation";
 import { Button } from "@/components/ui/Button";
+import { FieldError, TextField } from "@/components/forms/fields";
 import { cn } from "@/lib/utils";
 
 const HOURS = [
@@ -23,7 +29,6 @@ const HOURS = [
   "21:00",
 ];
 
-// Mock busy slots — replace with Cal.com / API later
 const BUSY: Record<string, string[]> = {
   small: ["12:00", "13:00", "19:00"],
   medium: ["14:00", "15:00", "16:00"],
@@ -88,6 +93,7 @@ export function BookingCalendar({
   const [done, setDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; phone?: string; slot?: string }>({});
   const [contact, setContact] = useState({ name: "", phone: "" });
 
   const studio = STUDIOS.find((s) => s.id === studioId) ?? STUDIOS[0];
@@ -104,9 +110,18 @@ export function BookingCalendar({
     ? spanFits(selectedHour, duration, busy) && !isPastHour(selectedDay, selectedHour)
     : false;
 
+  function validate() {
+    const next: typeof fieldErrors = {};
+    if (!isValidName(contact.name)) next.name = FIELD_ERRORS.name;
+    if (!isValidPhoneOrTelegram(contact.phone)) next.phone = FIELD_ERRORS.phone;
+    if (!selectedHour || !slotOk) next.slot = FIELD_ERRORS.slot;
+    setFieldErrors(next);
+    return Object.keys(next).length === 0;
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!selectedHour || !slotOk) return;
+    if (!validate()) return;
     setSubmitting(true);
     setError(null);
     const result = await submitLead({
@@ -125,7 +140,7 @@ export function BookingCalendar({
     });
     setSubmitting(false);
     if (!result.ok) {
-      setError(result.error || "Ошибка");
+      setError(result.error || "Не удалось отправить заявку");
       return;
     }
     setDone(true);
@@ -133,43 +148,42 @@ export function BookingCalendar({
 
   if (done) {
     return (
-      <div className="rounded-3xl border border-gold/25 bg-gold/5 p-8 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gold !text-white">
+      <div className="border border-gold/25 bg-gold/5 p-8 text-center">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center bg-gold text-[var(--gold-on)]">
           <Check size={24} />
         </div>
-        <h3 className="font-display text-2xl font-semibold">Запрос отправлен</h3>
+        <h3 className="font-display text-2xl">Заявка принята</h3>
         <p className="mt-2 text-foreground/60">
           {studio.name} · {fmtDay(selectedDay)} · {selectedHour} · {duration} ч
           <br />
-          Сумма к согласованию: {formatPrice(total)}. Это не оплаченная бронь. Напиши, если хочешь ответ быстрее.
+          Сумма: {formatPrice(total)}. Подтвердим время в Telegram.
         </p>
         <a
           href={SITE.telegram}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-block text-sm font-medium text-gold hover:underline"
+          className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-gold hover:underline"
         >
-          Написать сейчас →
+          Написать в Telegram
         </a>
       </div>
     );
   }
 
   return (
-    <div className="rounded-3xl border border-foreground/10 bg-navy-elevated p-5 md:p-8">
+    <div className="border border-foreground/10 bg-navy-elevated p-5 md:p-8">
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2 text-gold">
           <CalendarDays size={18} />
           <span className="text-xs font-medium tracking-[0.16em] uppercase">
-            Онлайн-запрос слота
+            Выбор времени
           </span>
         </div>
         <span className="text-xs text-foreground/55">
-          Не бронь и не оплата. Подтвердим свободное время в Telegram.
+          Сумма считается сразу. Слот подтверждаем в Telegram.
         </span>
       </div>
 
-      {/* Studio select */}
       <div className="mb-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
         {STUDIOS.map((s) => (
           <button
@@ -180,19 +194,20 @@ export function BookingCalendar({
               setSelectedHour(null);
             }}
             className={cn(
-              "rounded-2xl border px-4 py-3 text-left transition",
+              "min-h-14 border px-4 py-3 text-left transition",
               studioId === s.id
                 ? "border-gold/50 bg-gold/10"
                 : "border-foreground/10 bg-navy-elevated hover:border-foreground/20",
             )}
           >
             <div className="text-sm font-semibold">{s.name}</div>
-            <div className="text-xs text-foreground/45">{s.label}</div>
+            <div className="text-xs text-foreground/45">
+              {s.size} · {s.capacity}
+            </div>
           </button>
         ))}
       </div>
 
-      {/* Mode */}
       <div className="mb-5 flex gap-2">
         {(
           [
@@ -205,10 +220,10 @@ export function BookingCalendar({
             type="button"
             onClick={() => setMode(id)}
             className={cn(
-              "rounded-xl px-4 py-2 text-sm font-medium transition",
+              "min-h-11 px-4 text-sm font-medium transition",
               mode === id
                 ? "bg-foreground text-background"
-                : "bg-foreground/5 text-foreground/70 hover:bg-foreground/5",
+                : "bg-foreground/5 text-foreground/70 hover:bg-foreground/10",
             )}
           >
             {label}
@@ -216,7 +231,6 @@ export function BookingCalendar({
         ))}
       </div>
 
-      {/* Days */}
       <div className="mb-5 flex gap-2 overflow-x-auto pb-1">
         {days.map((d, i) => (
           <button
@@ -227,7 +241,7 @@ export function BookingCalendar({
               setSelectedHour(null);
             }}
             className={cn(
-              "min-w-[88px] shrink-0 rounded-2xl border px-3 py-3 text-center text-sm transition",
+              "min-h-14 min-w-[88px] shrink-0 border px-3 py-3 text-center text-sm transition",
               dayOffset === i
                 ? "border-gold/50 bg-gold/10 text-foreground"
                 : "border-foreground/10 text-foreground/60 hover:border-foreground/20",
@@ -238,11 +252,10 @@ export function BookingCalendar({
         ))}
       </div>
 
-      {/* Hours */}
       <div className="mb-5">
         <div className="mb-3 flex items-center gap-2 text-sm text-foreground/50">
           <Clock size={14} />
-          Свободные слоты
+          Свободное время
         </div>
         <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
           {HOURS.map((h) => {
@@ -255,13 +268,13 @@ export function BookingCalendar({
                 disabled={!fits}
                 onClick={() => setSelectedHour(h)}
                 className={cn(
-                  "rounded-xl border py-2.5 text-sm font-medium transition",
+                  "min-h-11 border py-2.5 text-sm font-medium transition",
                   !fits &&
                     "cursor-not-allowed border-foreground/5 bg-navy-elevated text-foreground/20 line-through",
                   fits &&
                     !selected &&
                     "border-foreground/10 text-foreground/80 hover:border-gold/40",
-                  selected && fits && "border-gold bg-gold !text-white",
+                  selected && fits && "border-gold bg-gold text-[var(--gold-on)]",
                 )}
               >
                 {h}
@@ -269,21 +282,24 @@ export function BookingCalendar({
             );
           })}
         </div>
+        <FieldError message={fieldErrors.slot} />
       </div>
 
-      {/* Duration */}
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <span className="text-sm text-foreground/50">Длительность:</span>
         {[1, 2, 3, 4, 6].map((h) => (
           <button
             key={h}
             type="button"
-            onClick={() => setDuration(h)}
+            onClick={() => {
+              setDuration(h);
+              setSelectedHour(null);
+            }}
             className={cn(
-              "rounded-xl px-3 py-1.5 text-sm transition",
+              "min-h-11 px-3 text-sm transition",
               duration === h
                 ? "bg-foreground text-background"
-                : "bg-foreground/5 text-foreground/70 hover:bg-foreground/5",
+                : "bg-foreground/5 text-foreground/70 hover:bg-foreground/10",
             )}
           >
             {h} ч
@@ -291,15 +307,13 @@ export function BookingCalendar({
         ))}
       </div>
 
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-foreground/10 bg-foreground/5 px-5 py-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border border-foreground/10 bg-foreground/5 px-5 py-4">
         <div>
           <div className="text-sm text-foreground/50">
             {studio.name} · {mode === "recording" ? "запись" : "репетиция"} ·{" "}
             {formatPrice(pricePerHour)}/час
           </div>
-          <div className="font-display text-3xl font-semibold tracking-tight">
-            {formatPrice(total)}
-          </div>
+          <div className="font-display text-3xl">{formatPrice(total)}</div>
         </div>
         {selectedHour && (
           <div className="text-sm text-foreground/60">
@@ -308,42 +322,36 @@ export function BookingCalendar({
         )}
       </div>
 
-      <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
-        <input
-          required
-          placeholder="Имя"
+      <form onSubmit={submit} noValidate className="grid gap-3 sm:grid-cols-2">
+        <TextField
+          label="Имя"
           value={contact.name}
-          onChange={(e) => setContact({ ...contact, name: e.target.value })}
-          className="rounded-2xl border border-foreground/10 bg-navy px-4 py-3.5 text-sm outline-none focus:border-gold/50"
+          onChange={(name) => setContact({ ...contact, name })}
+          error={fieldErrors.name}
+          autoComplete="name"
+          placeholder="Как к тебе обращаться"
         />
-        <input
-          required
-          type="tel"
-          placeholder="Телефон или Telegram"
+        <TextField
+          label="Телефон или Telegram"
           value={contact.phone}
-          onChange={(e) => setContact({ ...contact, phone: e.target.value })}
-          className="rounded-2xl border border-foreground/10 bg-navy px-4 py-3.5 text-sm outline-none focus:border-gold/50"
+          onChange={(phone) => setContact({ ...contact, phone })}
+          error={fieldErrors.phone}
+          autoComplete="tel"
+          placeholder="+7… или @ник"
         />
         {error && (
           <p className="text-sm text-red-400 sm:col-span-2">
             {error}{" "}
             <a href={SITE.telegram} className="underline">
-              Написать в TG
+              Написать в Telegram
             </a>
           </p>
         )}
-        <Button
-          type="submit"
-          size="lg"
-          className="sm:col-span-2"
-          disabled={!slotOk || submitting}
-        >
+        <Button type="submit" size="lg" className="sm:col-span-2" disabled={submitting}>
           {submitting
             ? "Отправляем…"
-            : selectedHour && !slotOk
-              ? "Это время не влезает"
-              : selectedHour
-              ? `Запросить слот · ${formatPrice(total)}`
+            : selectedHour
+              ? `Забронировать · ${formatPrice(total)}`
               : "Выбери время"}
         </Button>
       </form>

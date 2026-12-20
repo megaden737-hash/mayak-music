@@ -2,11 +2,17 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { ShoppingBag, Tag, X } from "lucide-react";
+import { Tag, X } from "lucide-react";
 import { BEATS, SITE, TRACKS } from "@/lib/data";
 import { submitLead } from "@/lib/leads";
 import { formatPrice } from "@/lib/utils";
+import {
+  FIELD_ERRORS,
+  isValidName,
+  isValidPhoneOrTelegram,
+} from "@/lib/validation";
 import { Button } from "@/components/ui/Button";
+import { TextField } from "@/components/forms/fields";
 import { cn } from "@/lib/utils";
 
 const GENRES = [
@@ -28,11 +34,11 @@ export function Marketplace() {
     name: string;
     phone: string;
   } | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; phone?: string }>({});
   const [sending, setSending] = useState(false);
 
   const beats = useMemo(
-    () =>
-      genre === "all" ? BEATS : BEATS.filter((b) => b.genre === genre),
+    () => (genre === "all" ? BEATS : BEATS.filter((b) => b.genre === genre)),
     [genre],
   );
 
@@ -45,6 +51,12 @@ export function Marketplace() {
   async function sendOrder(e: React.FormEvent) {
     e.preventDefault();
     if (!order) return;
+    const nextErrors: typeof fieldErrors = {};
+    if (!isValidName(order.name)) nextErrors.name = FIELD_ERRORS.name;
+    if (!isValidPhoneOrTelegram(order.phone)) nextErrors.phone = FIELD_ERRORS.phone;
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length) return;
+
     setSending(true);
     const result = await submitLead({
       type: "marketplace",
@@ -64,18 +76,15 @@ export function Marketplace() {
 
   return (
     <div>
-      {/* Beats */}
       <div id="marketplace" className="mb-16">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <div className="text-xs font-medium tracking-[0.16em] text-gold uppercase">
-              Маркетплейс
+              Каталог
             </div>
-            <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight md:text-4xl">
-              Готовые биты
-            </h2>
-            <p className="mt-2 text-sm text-foreground/50">
-              Аудиофайлов на сайте нет, поэтому кнопки Play нет. Отрывок пришлём в Telegram. Цена и тональность на карточке.
+            <h2 className="mt-1 font-display text-3xl md:text-4xl">Готовые биты</h2>
+            <p className="mt-2 max-w-xl text-sm text-foreground/55">
+              На карточке — жанр, BPM, тональность и цена. Сниппет пришлём в Telegram.
             </p>
           </div>
           <Button href="/apply" variant="outline" size="sm">
@@ -90,7 +99,7 @@ export function Marketplace() {
               type="button"
               onClick={() => setGenre(g.id)}
               className={cn(
-                "rounded-full border px-4 py-1.5 text-sm transition",
+                "min-h-11 border px-4 text-sm transition",
                 genre === g.id
                   ? "border-gold/50 bg-gold/15 text-gold"
                   : "border-foreground/10 text-foreground/60 hover:border-foreground/25",
@@ -103,60 +112,53 @@ export function Marketplace() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {beats.map((b) => (
-            <article
-              key={b.id}
-              className="card-lift group overflow-hidden border border-foreground/10 bg-navy-elevated"
-            >
-              <div
-                className="relative flex aspect-square flex-col justify-between p-4"
-                style={{
-                  background: `linear-gradient(160deg, #1a140e 0%, #3a2412 ${20 + (b.id % 5) * 12}%, #090a0c 100%)`,
-                }}
-              >
-                <div className="text-xs text-[#e2a04a]">{b.genre} · {b.key}</div>
-                <div className="font-display text-3xl leading-none font-semibold text-[#f6f1e8]">
-                  {b.title}
-                </div>
+            <article key={b.id} className="overflow-hidden border border-foreground/10 bg-navy-elevated">
+              <div className="relative aspect-square">
+                <Image
+                  src={b.image}
+                  alt={`Обложка бита «${b.title}»`}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw"
+                />
                 {b.exclusive && (
-                  <span className="absolute top-3 right-3 text-[10px] font-semibold text-[#e2a04a]">
+                  <span className="absolute top-3 right-3 bg-[#090a0c]/80 px-2 py-1 text-[10px] font-semibold text-gold">
                     Exclusive
                   </span>
                 )}
               </div>
               <div className="p-4">
                 <h3 className="font-semibold tracking-tight">{b.title}</h3>
-                <div className="mt-1 flex items-center gap-2 text-xs text-foreground/40">
-                  <span className="capitalize">{b.genre}</span>
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-foreground/45">
+                  <span>{GENRES.find((g) => g.id === b.genre)?.label ?? b.genre}</span>
                   <span>·</span>
                   <span>{b.bpm} BPM</span>
                   <span>·</span>
                   <span>{b.key}</span>
                 </div>
                 <a
-                  href={`${SITE.telegram}?text=${encodeURIComponent(`Пришлите отрывок бита «${b.title}», ${b.bpm} BPM`)}`}
+                  href={`${SITE.telegram}?text=${encodeURIComponent(`Пришлите сниппет бита «${b.title}», ${b.bpm} BPM`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block text-xs text-sea"
+                  className="mt-3 inline-flex min-h-11 items-center text-sm text-gold"
                 >
-                  Прислать отрывок в Telegram
+                  Запросить сниппет в Telegram
                 </a>
-                <div className="mt-4 flex items-center justify-between gap-2">
-                  <div className="font-display text-lg font-semibold">
-                    {formatPrice(b.price)}
-                  </div>
+                <div className="mt-3 flex items-center justify-between gap-2">
+                  <div className="font-display text-lg">{formatPrice(b.price)}</div>
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      setFieldErrors({});
                       setOrder({
                         label: `Бит «${b.title}»`,
                         price: b.price,
                         name: "",
                         phone: "",
-                      })
-                    }
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gold px-3 py-2 text-xs font-semibold text-[var(--gold-on)]"
+                      });
+                    }}
+                    className="inline-flex min-h-11 items-center bg-gold px-3 text-xs font-semibold text-[var(--gold-on)]"
                   >
-                    <ShoppingBag size={14} />
                     Заказать
                   </button>
                 </div>
@@ -166,29 +168,23 @@ export function Marketplace() {
         </div>
       </div>
 
-      {/* Tracks */}
       <div id="tracks">
         <div className="mb-6">
-          <h2 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">
-            Готовые песни
-          </h2>
-          <p className="mt-2 text-sm text-foreground/50">
-            Лицензирование и покупка прав. Для релиза или синка.
+          <h2 className="font-display text-3xl md:text-4xl">Готовые песни</h2>
+          <p className="mt-2 text-sm text-foreground/55">
+            Лицензия и покупка прав для релиза или синка.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TRACKS.map((t) => (
-            <article
-              key={t.id}
-              className="overflow-hidden rounded-3xl border border-foreground/10 bg-navy-elevated"
-            >
+            <article key={t.id} className="overflow-hidden border border-foreground/10 bg-navy-elevated">
               <div className="relative h-40">
                 <Image
                   src={t.image}
-                  alt={t.title}
+                  alt={`${t.artist} — ${t.title}`}
                   fill
                   className="object-cover"
-                  sizes="25vw"
+                  sizes="(max-width:640px) 100vw, 25vw"
                 />
               </div>
               <div className="p-4">
@@ -201,15 +197,16 @@ export function Marketplace() {
                   <span className="font-semibold">{formatPrice(t.price)}</span>
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      setFieldErrors({});
                       setOrder({
                         label: `Трек «${t.title}»`,
                         price: t.price,
                         name: "",
                         phone: "",
-                      })
-                    }
-                    className="inline-flex items-center gap-1 rounded-xl border border-foreground/15 px-3 py-1.5 text-xs font-medium transition hover:border-gold/50 hover:text-gold"
+                      });
+                    }}
+                    className="inline-flex min-h-11 items-center gap-1 border border-foreground/15 px-3 text-xs font-medium transition hover:border-gold/50 hover:text-gold"
                   >
                     <Tag size={12} />
                     Запросить
@@ -222,9 +219,9 @@ export function Marketplace() {
       </div>
 
       {sent && (
-        <div className="mb-6 border border-gold/40 bg-gold/10 px-4 py-3 text-sm">
-          Заявка «{sent}» ушла. Если ответа нет, напиши{" "}
-          <a href={SITE.telegram} className="text-sea" target="_blank" rel="noopener noreferrer">
+        <div className="mt-6 border border-gold/40 bg-gold/10 px-4 py-3 text-sm">
+          Заявка «{sent}» принята. Ответим в Telegram{" "}
+          <a href={SITE.telegram} className="text-gold" target="_blank" rel="noopener noreferrer">
             {SITE.telegramHandle}
           </a>
           .
@@ -235,16 +232,13 @@ export function Marketplace() {
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center">
           <form
             onSubmit={sendOrder}
-            className="w-full max-w-md rounded-3xl border border-foreground/10 bg-background p-5 shadow-2xl"
+            noValidate
+            className="w-full max-w-md border border-foreground/10 bg-background p-5 shadow-2xl"
           >
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <div className="text-xs font-medium tracking-[0.16em] text-gold uppercase">
-                  Заявка
-                </div>
-                <h3 className="mt-1 font-display text-2xl font-semibold">
-                  {order.label}
-                </h3>
+                <div className="text-xs font-medium tracking-[0.16em] text-gold uppercase">Заявка</div>
+                <h3 className="mt-1 font-display text-2xl">{order.label}</h3>
                 {order.price ? (
                   <p className="mt-1 text-sm text-foreground/55">
                     {formatPrice(order.price)} · ответим в Telegram
@@ -255,25 +249,24 @@ export function Marketplace() {
                 type="button"
                 aria-label="Закрыть"
                 onClick={() => setOrder(null)}
-                className="flex h-10 w-10 items-center justify-center rounded-xl border border-foreground/10"
+                className="flex h-11 w-11 items-center justify-center border border-foreground/10"
               >
                 <X size={16} />
               </button>
             </div>
             <div className="grid gap-3">
-              <input
-                required
-                placeholder="Имя"
+              <TextField
+                label="Имя"
                 value={order.name}
-                onChange={(e) => setOrder({ ...order, name: e.target.value })}
-                className="rounded-2xl border border-foreground/10 bg-navy px-4 py-3.5 text-sm outline-none focus:border-gold/50"
+                onChange={(name) => setOrder({ ...order, name })}
+                error={fieldErrors.name}
               />
-              <input
-                required
-                placeholder="Телефон или Telegram"
+              <TextField
+                label="Телефон или Telegram"
                 value={order.phone}
-                onChange={(e) => setOrder({ ...order, phone: e.target.value })}
-                className="rounded-2xl border border-foreground/10 bg-navy px-4 py-3.5 text-sm outline-none focus:border-gold/50"
+                onChange={(phone) => setOrder({ ...order, phone })}
+                error={fieldErrors.phone}
+                placeholder="+7… или @ник"
               />
               <Button type="submit" size="lg" disabled={sending}>
                 {sending ? "Отправляем…" : "Отправить заявку"}
@@ -284,7 +277,7 @@ export function Marketplace() {
       )}
 
       {toast && (
-        <div className="fixed right-4 bottom-4 z-50 max-w-sm rounded-2xl border border-gold/30 bg-navy-elevated px-4 py-3 text-sm shadow-2xl">
+        <div className="fixed right-4 bottom-24 z-50 max-w-sm border border-gold/30 bg-navy-elevated px-4 py-3 text-sm shadow-2xl md:bottom-4">
           {toast}
         </div>
       )}

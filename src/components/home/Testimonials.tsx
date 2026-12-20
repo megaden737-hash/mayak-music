@@ -6,17 +6,14 @@ export function Testimonials() {
   return (
     <Section className="pt-0">
       <SectionHeader
-        eyebrow="Доверие"
+        eyebrow="Отзывы"
         title="Говорят артисты"
-        description="Короткие отзывы + результат работы."
+        description="Короткие отзывы после записи, клипа и релиза."
       />
       <div className="grid gap-4 md:grid-cols-3">
         {TESTIMONIALS.map((t) => (
-          <figure
-            key={t.name}
-            className="flex flex-col rounded-3xl border border-foreground/10 bg-navy-elevated p-6"
-          >
-            <div className="mb-4 inline-flex w-fit rounded-full bg-gold/10 px-2.5 py-1 text-[11px] font-medium text-gold">
+          <figure key={t.name} className="flex flex-col border border-foreground/10 bg-navy-elevated p-6">
+            <div className="mb-4 inline-flex w-fit bg-gold/10 px-2.5 py-1 text-[11px] font-medium text-gold">
               {t.result}
             </div>
             <blockquote className="flex-1 text-[15px] leading-relaxed text-foreground/75">
@@ -24,13 +21,7 @@ export function Testimonials() {
             </blockquote>
             <figcaption className="mt-6 flex items-center gap-3 border-t border-foreground/10 pt-5">
               <div className="relative h-11 w-11 overflow-hidden rounded-full">
-                <Image
-                  src={t.avatar}
-                  alt={t.name}
-                  fill
-                  className="object-cover"
-                  sizes="44px"
-                />
+                <Image src={t.avatar} alt={t.name} fill className="object-cover" sizes="44px" />
               </div>
               <div>
                 <div className="text-sm font-semibold">{t.name}</div>

@@ -12,7 +12,7 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-foreground/10 bg-navy">
+    <footer className="border-t border-foreground/10 bg-navy pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
       <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-8 md:py-20">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -24,7 +24,7 @@ export function Footer() {
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <Button href="/studios#booking" size="md">
-                Забронировать
+                Забронировать зал
               </Button>
               <Button href={SITE.telegram} variant="outline" size="md">
                 Telegram
@@ -36,12 +36,12 @@ export function Footer() {
             <div className="mb-4 text-xs font-medium tracking-[0.18em] text-foreground/40 uppercase">
               Навигация
             </div>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               {NAV.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-foreground/70 transition hover:text-gold"
+                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-foreground/70 transition hover:text-gold"
                   >
                     {item.label}
                   </Link>
@@ -50,7 +50,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/apply"
-                  className="text-sm text-foreground/70 transition hover:text-gold"
+                  className="inline-flex min-h-11 min-w-11 items-center text-sm text-foreground/70 transition hover:text-gold"
                 >
                   Оставить заявку
                 </Link>
@@ -62,16 +62,16 @@ export function Footer() {
             <div className="mb-4 text-xs font-medium tracking-[0.18em] text-foreground/40 uppercase">
               Контакты
             </div>
-            <ul className="space-y-2.5 text-sm text-foreground/70">
-              <li>{SITE.address}</li>
+            <ul className="space-y-1 text-sm text-foreground/70">
+              <li className="py-2">{SITE.address}</li>
               {SITE.metro.map((m) => (
-                <li key={m} className="text-foreground/45">
+                <li key={m} className="py-1 text-foreground/45">
                   {m}
                 </li>
               ))}
               {SITE.phones.map((p) => (
                 <li key={p.href}>
-                  <a href={p.href} className="transition hover:text-gold">
+                  <a href={p.href} className="inline-flex min-h-11 items-center transition hover:text-gold">
                     {p.label}
                   </a>
                 </li>
@@ -79,18 +79,18 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${SITE.email}`}
-                  className="transition hover:text-gold"
+                  className="inline-flex min-h-11 items-center transition hover:text-gold"
                 >
                   {SITE.email}
                 </a>
               </li>
               <li>
-                <a href={SITE.telegram} className="transition hover:text-gold">
+                <a href={SITE.telegram} className="inline-flex min-h-11 items-center transition hover:text-gold">
                   Telegram {SITE.telegramHandle}
                 </a>
               </li>
               <li>
-                <a href={SITE.vk} className="transition hover:text-gold">
+                <a href={SITE.vk} className="inline-flex min-h-11 items-center transition hover:text-gold">
                   VK mayak.music
                 </a>
               </li>
@@ -101,14 +101,14 @@ export function Footer() {
             <div className="mb-4 text-xs font-medium tracking-[0.18em] text-foreground/40 uppercase">
               Соцсети
             </div>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-foreground/70 transition hover:text-gold"
+                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-foreground/70 transition hover:text-gold"
                   >
                     {s.label}
                   </a>
@@ -119,14 +119,12 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-foreground/10 pt-6 text-xs text-foreground/35 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            © {new Date().getFullYear()} Mayak Music. Все права защищены.
-          </div>
+          <div>© {new Date().getFullYear()} Mayak Music. Все права защищены.</div>
           <div className="flex flex-wrap gap-4">
-            <Link href="/privacy" className="hover:text-foreground/60">
+            <Link href="/privacy" className="inline-flex min-h-11 min-w-11 items-center hover:text-foreground/60">
               Политика конфиденциальности
             </Link>
-            <Link href="/offer" className="hover:text-foreground/60">
+            <Link href="/offer" className="inline-flex min-h-11 min-w-11 items-center hover:text-foreground/60">
               Оферта
             </Link>
           </div>
